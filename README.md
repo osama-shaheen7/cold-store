@@ -43,11 +43,12 @@ The interface is Arabic, right to left, written in Egyptian Arabic.
 ├── scripts/
 │   └── sync.js              # dev helper: copies the standalone HTML source into src/
 ├── src/
-│   ├── index.html           # the whole application (UI + logic)
+│   ├── index.html           # the application UI: styles, screens, storage, printing
+│   ├── logic.js             # pure business logic: aging, tonnage, invoice amounts
 │   ├── main.js              # Electron main process, window, save dialog, navigation locks
 │   └── preload.js           # one narrow bridge: backup-finished event
 ├── test/
-│   └── app.test.js          # node:test checks on the app files
+│   └── app.test.js          # node:test suite: real calculations plus file checks
 ├── package.json
 └── package-lock.json
 ```
@@ -61,7 +62,15 @@ npm ci
 npm start
 ```
 
-`npm test` runs the test suite. The tests are file checks (the app file, the icon, the security settings in the main process and the CSP are all present) plus the build script contract, so they run without Electron being installed and without a display.
+`npm test` runs the test suite. It needs Node only, no Electron and no display.
+
+The calculations that decide the client's money live in `src/logic.js`, separate from the screen code, so the tests run them directly and check results instead of looking for text in a file:
+
+- **Aging**: days a container has been in store, and the monthly billing cycle that starts on its entry date and crosses into the next month.
+- **Tonnage**: cartons × weight per carton ÷ 1000, including a zero-weight product.
+- **Invoice amount**: tons × price per ton, rounded to the piaster (half a piaster rounds up), plus the handling charge, and the FIFO rule that an issue takes from the oldest container first.
+
+Edge cases covered: a container entered today, a leap-year entry date (29 February 2024) and the same date in a normal year, a month boundary, a 31st entry in a shorter month, and corrupt input that must fail instead of producing a number. A few file checks stay as a smoke test: the app file, the icon, the CSP, and the Electron security settings are all still there.
 
 ## Building the Windows installer
 

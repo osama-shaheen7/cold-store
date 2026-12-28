@@ -1,8 +1,12 @@
 const test = require('node:test');
-const assert = require('node:assert');
+const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
+
 const root = path.join(__dirname, '..');
+const core = require(path.join(root, 'src', 'logic.js'));
+
+/* ============ 1) سلامة الملفات: تفضل زي ما هي، بس مش هي بيت الاختبار ============ */
 
 test('ملف البرنامج والأيقونة موجودين', () => {
   assert.ok(fs.existsSync(path.join(root, 'src', 'index.html')));
@@ -31,4 +35,232 @@ test('الأمان: CSP وحوار حفظ النسخة ومنع التنقل و�
   assert.ok(main.includes('setPermissionRequestHandler'));
   const bat = fs.readFileSync(path.join(root, 'BUILD-WINDOWS.bat'), 'utf8');
   assert.ok(bat.includes('npm ci'));
+});
+
+test('الصفحة بتحمّل منطق الحسابات من ملف logic.js', () => {
+  const html = fs.readFileSync(path.join(root, 'src', 'index.html'), 'utf8');
+  assert.ok(fs.existsSync(path.join(root, 'src', 'logic.js')));
+  assert.ok(html.includes('<script src="logic.js"></script>'));
+  /* الملف لازم يتعدّد في build عشان يتشحن مع البرنامج */
+  const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
+  assert.ok(pkg.build.files.includes('src/**/*'));
+});
+
+/* ============ 2) بيانات اختبار صغيرة ============ */
+
+function mkState() {
+  return {
+    v: 2,
+    store: 'الطحان',
+    types: [
+      { name: 'هارنج نرويجي', kg: '12.25' },
+      { name: 'ماكريل نرويجي', kg: '10' }
+    ],
+    grades: ['درجة أولى', 'درجة ثانية'],
+    companies: [{ id: 'c1', name: 'شركة الاختبار' }],
+    cons: [
+      { id: 'x1', company: 'c1', date: '2026-01-15', seq: 1, type: 'هارنج نرويجي', grade: 'درجة أولى', kg: '12.25', cartons: 255, prodDate: '' },
+      { id: 'x2', company: 'c1', date: '2026-01-20', seq: 2, type: 'ماكريل نرويجي', grade: 'درجة أولى', kg: '10', cartons: 100, prodDate: '' }
+    ],
+    issues: [
+      { id: 'x3', company: 'c1', date: '2026-01-25', seq: 3, lines: [{ type: 'هارنج نرويجي', grade: 'درجة أولى', cartons: 5 }] }
+    ],
+    price: { 'c1|2026-01': 300 },
+    linePrice: {},
+    issued: {},
+    seq: 10,
+    lastBackup: '',
+    auth: null
+  };
+}
+
+/* ============ 3) الوزن بالطن ============ */
+
+test('الوزن بالطن: كراتين × وزن الكرتونة ÷ 1000', () => {
+  assert.equal(core.tonsOf(100, 12.5), 1.25);
+  assert.equal(core.tonsOf(255, 12.25), 3.12375);
+  assert.equal(core.tonsOf(0, 12.5), 0);
+  assert.equal(core.tonsOf(1000, 1000), 1000); // 1000 كرتونة × طن للكرتونة = 1000 طن
+});
+
+test('الوزن بالطن: كرتونة وزنها صفر = صفر طن، مش NaN ولا رقم وهمي', () => {
+  assert.equal(core.tonsOf(100, 0), 0);
+  assert.equal(core.lineAmount(100, 0, 300), 0); // 100 كرتونة × 0 كجم × 300 = صفر جنيه
+  assert.equal(core.sumMoney([core.lineAmount(100, 0, 300)]), 0);
+});
+
+/* ============ 4) التعتيق: أيام التخزين ودورات الشهر ============ */
+
+test('أيام التخزين: نفس اليوم صفر، وبين تاريخين بالفرق التقويمي', () => {
+  assert.equal(core.storeDays('2026-01-15', '2026-01-15'), 0); // رسالة دخلت النهاردة
+  assert.equal(core.storeDays('2026-01-15', '2026-02-14'), 30);
+  assert.equal(core.storeDays('2026-01-01', '2026-12-31'), 364);
+  assert.equal(core.storeDays('2026-05-20', '2026-04-20'), -30); // تاريخ قبل الدخول = سالب، مش صفر
+});
+
+test('أيام التخزين: سنة كبيسة (29 فبراير) وفبراير العادي', () => {
+  assert.equal(core.storeDays('2024-02-28', '2024-03-01'), 2); // 2024 كبيسة: فيه 29 فبراير
+  assert.equal(core.storeDays('2025-02-28', '2025-03-01'), 1); // 2025 عادية: مفيش 29
+  assert.equal(core.storeDays('2024-01-31', '2024-02-29'), 29);
+  assert.equal(core.storeDays('2025-01-31', '2025-02-28'), 28);
+});
+
+test('أيام التخزين: التوقيت الصيفي مبيزوّدش ولا بينقص يوم', () => {
+  // مصر بترجع التوقيت الصيفي آخر جمعة في أبريل: 2026-04-24
+  assert.equal(core.storeDays('2026-04-20', '2026-05-20'), 30);
+  assert.equal(core.storeDays('2026-04-23', '2026-04-27'), 4);
+});
+
+test('أيام التخزين: تاريخ غلط بيرجع NaN مش رقم مخترع', () => {
+  assert.ok(Number.isNaN(core.storeDays('2025-02-29', '2026-01-01'))); // 2025 مفيش فيها 29 فبراير
+  assert.ok(Number.isNaN(core.storeDays('2026-01-15', 'مش تاريخ')));
+});
+
+test('دورة الشهر: من يوم الدخول لليوم اللي قبله في الشهر اللي بعده', () => {
+  assert.deepEqual(core.cycleRange('2026-01-15', 2026, 1), { from: '2026-01-15', to: '2026-02-14' });
+  // نفس الدورة بتتحسب من تاريخ الدخول كل مرة، مش متسلسلة
+  assert.deepEqual(core.cycleRange('2026-01-15', 2026, 2), { from: '2026-02-15', to: '2026-03-14' });
+  assert.deepEqual(core.cycleRange('2026-01-15', 2026, 3), { from: '2026-03-15', to: '2026-04-14' });
+});
+
+test('دورة الشهر: شهر ديسمبر بيدخل في السنة اللي بعدها', () => {
+  assert.deepEqual(core.cycleRange('2026-12-10', 2026, 12), { from: '2026-12-10', to: '2027-01-09' });
+});
+
+test('دورة الشهر: يوم 31 في شهر أقصر بيقف على آخر يوم موجود', () => {
+  assert.deepEqual(core.cycleRange('2026-01-31', 2026, 2), { from: '2026-02-28', to: '2026-03-30' });
+  assert.deepEqual(core.cycleRange('2026-01-31', 2026, 4), { from: '2026-04-30', to: '2026-05-30' });
+});
+
+test('دورة الشهر: سنة كبيسة، دخول 29 فبراير و31 يناير', () => {
+  assert.deepEqual(core.cycleRange('2024-02-29', 2024, 2), { from: '2024-02-29', to: '2024-03-28' });
+  assert.deepEqual(core.cycleRange('2024-01-31', 2024, 2), { from: '2024-02-29', to: '2024-03-30' });
+  // 29 فبراير في سنة مش كبيسة = تاريخ مش موجود، مش دورة
+  assert.equal(core.cycleRange('2025-02-29', 2025, 2), null);
+});
+
+test('دورة الشهر: مدخلات بايظة بترجع null', () => {
+  assert.equal(core.cycleRange('2026-01-15', 2026, 13), null);
+  assert.equal(core.cycleRange('2026-01-15', 1999, 1), null);
+  assert.equal(core.cycleRange('مش تاريخ', 2026, 1), null);
+});
+
+/* ============ 5) مبلغ الفاتورة ============ */
+
+test('مبلغ السطر: طن × سعر الطن، والقرش النص بيتقرب لفوق', () => {
+  // 255 × 12.25 كجم × 300 جنيه/طن = 937.125 → 937.13 (مش 937.12)
+  assert.equal(core.lineAmount(255, 12.25, 300), 937.13);
+  // 5 × 1 كجم × 1 جنيه/طن = 0.005 جنيه = نص قرش → قرش كامل
+  assert.equal(core.lineAmount(5, 1, 1), 0.01);
+  assert.equal(core.lineAmount(100, 10, 300), 300);
+  assert.equal(core.lineAmount(0, 12.25, 300), 0);
+});
+
+test('مبلغ السطر: أسعار وأرقام بايظة بترجع NaN، مش صفر ولا Infinity', () => {
+  assert.ok(Number.isNaN(core.lineAmount('مش رقم', 12.25, 300)));
+  assert.ok(Number.isNaN(core.lineAmount(100, 12.25, Infinity)));
+});
+
+test('الفاتورة: بند لكل رسالة لسه في التلاجة، والمبلغ = مجموع السطور', () => {
+  const inv = core.invoiceData(mkState(), 'c1', 2026, 1);
+  assert.equal(inv.lines.length, 2);
+  assert.deepEqual(
+    inv.lines.map(l => ({ type: l.type, cartons: l.cartons, price: l.price, amount: l.amount })),
+    [
+      { type: 'هارنج نرويجي', cartons: 255, price: 300, amount: 937.13 },
+      { type: 'ماكريل نرويجي', cartons: 100, price: 300, amount: 300 }
+    ]
+  );
+  // فترة كل بند من تاريخ دخوله، وبتعدّي حدود الشهر
+  assert.equal(inv.lines[0].from, '2026-01-15');
+  assert.equal(inv.lines[0].to, '2026-02-14');
+  assert.equal(inv.lines[1].from, '2026-01-20');
+  assert.equal(inv.lines[1].to, '2026-02-19');
+  assert.equal(Number(inv.tons.toFixed(5)), 4.12375);
+  assert.equal(inv.storage, 1237.13);
+  assert.equal(inv.due, 1237.13); // من غير تعتيق وتنزيل
+  assert.equal(inv.amount, 1237.13);
+  assert.equal(inv.nTypes, 2);
+});
+
+test('الفاتورة: الصرف بيخصم من أقدم رسالة (FIFO) والعدد أول الدورة هو المتبقي', () => {
+  const st = mkState();
+  st.price['c1|2026-02'] = 300;
+  const feb = core.invoiceData(st, 'c1', 2026, 2); // الصرف 5 كراتين في 25 يناير قبل بداية دورة فبراير
+  assert.equal(feb.lines[0].cartons, 250);
+  assert.equal(feb.lines[0].amount, 918.75); // 250 × 12.25 × 300 ÷ 1000
+  assert.equal(feb.storage, 1218.75);
+});
+
+test('الفاتورة: من غير سعر للطن المبلغ صفر والطباعة ممنوعة', () => {
+  const st = mkState();
+  st.price = {};
+  const inv = core.invoiceData(st, 'c1', 2026, 1);
+  assert.equal(inv.price, 0);
+  assert.equal(inv.amount, 0);
+  assert.ok(core.invoicePrintProblem(inv)); // رسالة عربية، مش null
+});
+
+test('الفاتورة: مصاريف التعتيق والتنزيل مبلغ مقطوع في شهر الدخول بس', () => {
+  const st = mkState();
+  st.cons[0].handlingAmount = '5000';
+  const jan = core.invoiceData(st, 'c1', 2026, 1);
+  assert.equal(jan.handling, 5000);
+  assert.equal(jan.amount, 6237.13); // 1237.13 تخزين + 5000 تعتيق
+  assert.equal(jan.due, 1237.13); // المستحق للثلاجة من غير التعتيق
+  const feb = core.invoiceData(st, 'c1', 2026, 2);
+  assert.equal(feb.handling, 0); // مش شهر الدخول
+});
+
+test('الفاتورة: مبلغ تعتيق بايظ بيتمنع من الطباعة', () => {
+  const st = mkState();
+  st.cons[0].handlingAmount = '999999999999';
+  const inv = core.invoiceData(st, 'c1', 2026, 1);
+  assert.equal(inv.handlingBad, true);
+  assert.ok(core.invoicePrintProblem(inv));
+});
+
+test('الفاتورة: رسالة دخلت بعد آخر الشهر مش بتتحسب في الشهر ده', () => {
+  const st = mkState();
+  st.cons.push({ id: 'x9', company: 'c1', date: '2026-02-05', seq: 9, type: 'هارنج نرويجي', grade: 'درجة أولى', kg: '12.25', cartons: 10, prodDate: '' });
+  const jan = core.invoiceData(st, 'c1', 2026, 1);
+  assert.equal(jan.lines.length, 2); // الرسالة الجديدة مش في يناير
+  const feb = core.invoiceData(st, 'c1', 2026, 2);
+  assert.equal(feb.lines.length, 3);
+});
+
+/* ============ 6) الرصيد والتواريخ ============ */
+
+test('الرصيد: الكراتين والطن بعد الصرف', () => {
+  const bal = core.balanceOf(mkState(), 'c1', '2026-01-31'); // بعد صرف 5 كراتين في 25 يناير
+  assert.equal(bal.cartons, 350);
+  assert.equal(Number(bal.tons.toFixed(5)), 4.0625);
+});
+
+test('الرصيد: صرف أكبر من الموجود بيتمسك في التحقق', () => {
+  const st = mkState();
+  st.issues.push({ id: 'x8', company: 'c1', date: '2026-01-26', seq: 8, lines: [{ type: 'هارنج نرويجي', grade: 'درجة أولى', cartons: 9999 }] });
+  const bad = core.validate(st);
+  assert.ok(bad); // بيرجع أول يوم بيبقى فيه الرصيد سالب
+  assert.equal(bad.type, 'هارنج نرويجي');
+});
+
+test('التواريخ: 29 فبراير سنة كبيسة بس، وتاريخ الدخول بالعربي بيتفهم صح', () => {
+  assert.equal(core.validISODate('2024-02-29'), true);
+  assert.equal(core.validISODate('2025-02-29'), false);
+  assert.equal(core.validISODate('2026-13-01'), false);
+  assert.equal(core.parseEntryDate(29, 2, 2024), '2024-02-29');
+  assert.equal(core.parseEntryDate(29, 2, 2025), '');
+  assert.equal(core.parseEntryDate('٢٩', '٢', '٢٠٢٤'), '2024-02-29'); // أرقام عربية
+  assert.equal(core.parseEntryDate(15, 1, 26), '2026-01-15'); // سنة من رقمين
+});
+
+test('الدورة والتاريخ بيفضلوا متسقين مع بعض في أي يوم', () => {
+  // كل يوم في دورة شهرية لازم يكون جوه [from, to] بالظبط، ومفيش تداخل بين دورتين
+  const entry = '2026-01-15';
+  const jan = core.cycleRange(entry, 2026, 1);
+  const feb = core.cycleRange(entry, 2026, 2);
+  assert.equal(core.storeDays(jan.from, jan.to) + 1, 31); // يناير 15 → فبراير 14 = 31 يوم
+  assert.equal(core.addDaysISO(jan.to, 1), feb.from);
+  assert.equal(core.storeDays(jan.from, feb.from), 31);
 });
