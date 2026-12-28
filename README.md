@@ -40,8 +40,6 @@ The interface is Arabic, right to left, written in Egyptian Arabic.
 ├── build/
 │   ├── icon.ico             # installer and exe icon
 │   └── icon.png             # window icon
-├── scripts/
-│   └── sync.js              # dev helper: copies the standalone HTML source into src/
 ├── src/
 │   ├── index.html           # the application UI: styles, screens, storage, printing
 │   ├── logic.js             # pure business logic: aging, tonnage, invoice amounts

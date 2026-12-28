@@ -6,7 +6,6 @@
   "private": true,
   "author": "Osama Shaheen",
   "scripts": {
-    "sync": "node scripts/sync.js",
     "start": "electron .",
     "test": "node --test test/*.test.js",
     "dist": "electron-builder --win nsis",
