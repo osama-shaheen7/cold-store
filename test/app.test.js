@@ -127,14 +127,16 @@ test('دورة الشهر: شهر ديسمبر بيدخل في السنة الل
   assert.deepEqual(core.cycleRange('2026-12-10', 2026, 12), { from: '2026-12-10', to: '2027-01-09' });
 });
 
-test('دورة الشهر: يوم 31 في شهر أقصر بيقف على آخر يوم موجود', () => {
-  assert.deepEqual(core.cycleRange('2026-01-31', 2026, 2), { from: '2026-02-28', to: '2026-03-30' });
-  assert.deepEqual(core.cycleRange('2026-01-31', 2026, 4), { from: '2026-04-30', to: '2026-05-30' });
+test('دورة الشهر: يوم 31 في شهر أقصر — الدورة اللي بعده تبدأ أول يوم مش آخر يوم', () => {
+  // يناير بتنتهي 28 فبراير، وفبراير تبدأ 1 مارس (مش 28 فبراير) عشان اليوم ميتحسبش مرتين
+  assert.deepEqual(core.cycleRange('2026-01-31', 2026, 1), { from: '2026-01-31', to: '2026-02-28' });
+  assert.deepEqual(core.cycleRange('2026-01-31', 2026, 2), { from: '2026-03-01', to: '2026-03-30' });
+  assert.deepEqual(core.cycleRange('2026-01-31', 2026, 4), { from: '2026-05-01', to: '2026-05-30' });
 });
 
 test('دورة الشهر: سنة كبيسة، دخول 29 فبراير و31 يناير', () => {
   assert.deepEqual(core.cycleRange('2024-02-29', 2024, 2), { from: '2024-02-29', to: '2024-03-28' });
-  assert.deepEqual(core.cycleRange('2024-01-31', 2024, 2), { from: '2024-02-29', to: '2024-03-30' });
+  assert.deepEqual(core.cycleRange('2024-01-31', 2024, 2), { from: '2024-03-01', to: '2024-03-30' });
   // 29 فبراير في سنة مش كبيسة = تاريخ مش موجود، مش دورة
   assert.equal(core.cycleRange('2025-02-29', 2025, 2), null);
 });
@@ -143,6 +145,117 @@ test('دورة الشهر: مدخلات بايظة بترجع null', () => {
   assert.equal(core.cycleRange('2026-01-15', 2026, 13), null);
   assert.equal(core.cycleRange('2026-01-15', 1999, 1), null);
   assert.equal(core.cycleRange('مش تاريخ', 2026, 1), null);
+});
+
+/* ============ 4b) حدود الدورة: كل يوم في كشف واحد بس ============ */
+
+test('حدود الدورة: دخول 31 يناير — يناير تنتهي 28 فبراير وفبراير تبدأ 1 مارس', () => {
+  const jan = core.cycleRange('2026-01-31', 2026, 1);
+  const feb = core.cycleRange('2026-01-31', 2026, 2);
+  const mar = core.cycleRange('2026-01-31', 2026, 3);
+  assert.deepEqual(jan, { from: '2026-01-31', to: '2026-02-28' });
+  assert.deepEqual(feb, { from: '2026-03-01', to: '2026-03-30' });
+  assert.deepEqual(mar, { from: '2026-03-31', to: '2026-04-30' });
+  // اليوم اللي بيبدأ فيه كشف جديد مش موجود في اللي قبله
+  assert.equal(core.addDaysISO(jan.to, 1), feb.from);
+  assert.equal(core.addDaysISO(feb.to, 1), mar.from);
+  assert.notEqual(feb.from, jan.to); // الباج القديم: 28 فبراير كانت في الكشفين
+});
+
+test('حدود الدورة: دخول 30 يناير', () => {
+  const jan = core.cycleRange('2026-01-30', 2026, 1);
+  const feb = core.cycleRange('2026-01-30', 2026, 2);
+  const mar = core.cycleRange('2026-01-30', 2026, 3);
+  assert.deepEqual(jan, { from: '2026-01-30', to: '2026-02-28' });
+  assert.deepEqual(feb, { from: '2026-03-01', to: '2026-03-29' });
+  assert.deepEqual(mar, { from: '2026-03-30', to: '2026-04-29' });
+  assert.equal(core.addDaysISO(jan.to, 1), feb.from);
+  assert.equal(core.addDaysISO(feb.to, 1), mar.from);
+});
+
+test('حدود الدورة: دخول 29 يناير', () => {
+  const jan = core.cycleRange('2026-01-29', 2026, 1);
+  const feb = core.cycleRange('2026-01-29', 2026, 2);
+  assert.deepEqual(jan, { from: '2026-01-29', to: '2026-02-28' });
+  assert.deepEqual(feb, { from: '2026-03-01', to: '2026-03-28' });
+  assert.equal(core.addDaysISO(jan.to, 1), feb.from);
+});
+
+test('حدود الدورة: فبراير في سنة كبيسة (29 يوم)', () => {
+  // 2024 كبيسة: اليوم 31 مش موجود، ففبراير بتنتهي 29
+  assert.deepEqual(core.cycleRange('2024-01-31', 2024, 1), { from: '2024-01-31', to: '2024-02-29' });
+  assert.deepEqual(core.cycleRange('2024-01-31', 2024, 2), { from: '2024-03-01', to: '2024-03-30' });
+  // دخول 29 يناير 2024: اليوم موجود في فبراير الكبيسة، فمفيش قص
+  assert.deepEqual(core.cycleRange('2024-01-29', 2024, 1), { from: '2024-01-29', to: '2024-02-28' });
+  assert.deepEqual(core.cycleRange('2024-01-29', 2024, 2), { from: '2024-02-29', to: '2024-03-28' });
+  // ونفس اليوم في سنة عادية: فبراير بتنتهي 28
+  assert.deepEqual(core.cycleRange('2025-01-29', 2025, 1), { from: '2025-01-29', to: '2025-02-28' });
+  assert.deepEqual(core.cycleRange('2025-01-29', 2025, 2), { from: '2025-03-01', to: '2025-03-28' });
+});
+
+test('حدود الدورة: شهر 30 يوم وشهر 31 يوم', () => {
+  // أبريل 30 يوم: دخول 31 مارس ينتهي 30 أبريل، وأبريل يبدأ 1 مايو
+  assert.deepEqual(core.cycleRange('2026-03-31', 2026, 3), { from: '2026-03-31', to: '2026-04-30' });
+  assert.deepEqual(core.cycleRange('2026-03-31', 2026, 4), { from: '2026-05-01', to: '2026-05-30' });
+  // دخول 30 أبريل: اليوم موجود، فالدورة تبدأ 30 أبريل وتنتهي 29 مايو
+  assert.deepEqual(core.cycleRange('2026-04-30', 2026, 4), { from: '2026-04-30', to: '2026-05-29' });
+  // ويونيو 30 يوم كمان
+  assert.deepEqual(core.cycleRange('2026-05-31', 2026, 5), { from: '2026-05-31', to: '2026-06-30' });
+  assert.deepEqual(core.cycleRange('2026-05-31', 2026, 6), { from: '2026-07-01', to: '2026-07-30' });
+});
+
+test('حدود الدورة: كشوف ورا بعض مبتتقاطعش وبتغطي كل يوم مرة واحدة', () => {
+  const entries = ['2026-01-31', '2026-01-30', '2026-01-29', '2024-01-31', '2024-01-29', '2025-01-29', '2026-03-31', '2026-05-31'];
+  entries.forEach(entry => {
+    const startY = +entry.slice(0, 4), startM = +entry.slice(5, 7);
+    let prevTo = null, days = {};
+    for (let k = 0; k < 14; k++) {
+      const y = startM + k > 12 ? startY + Math.floor((startM - 1 + k) / 12) : startY;
+      const m = ((startM - 1 + k) % 12) + 1;
+      const p = core.cycleRange(entry, y, m);
+      assert.ok(p, entry + ' دورة ' + m + '/' + y);
+      assert.ok(p.from <= p.to, entry + ' دورة مقلوبة ' + JSON.stringify(p));
+      if (prevTo !== null) {
+        assert.equal(p.from, core.addDaysISO(prevTo, 1), entry + ': في فراغ أو تداخل عند ' + p.from);
+      }
+      // عدّ كل يوم في الدورة
+      for (let d = p.from; d <= p.to; d = core.addDaysISO(d, 1)) {
+        assert.equal(days[d], undefined, entry + ': اليوم ' + d + ' في دورتين');
+        days[d] = 1;
+      }
+      prevTo = p.to;
+    }
+    // مفيش يوم ضايع من تاريخ الدخول لآخر يوم في آخر دورة
+    let d = entry, count = 0;
+    while (d <= prevTo && count < 500) { assert.equal(days[d], 1, entry + ': اليوم ' + d + ' مش في أي دورة'); d = core.addDaysISO(d, 1); count++; }
+    assert.ok(count > 300, entry + ': عدد الأيام ' + count);
+  });
+});
+
+test('حدود الدورة: الرسالة اللي خرجت 28 فبراير مبتتحسبش في كشف فبراير', () => {
+  // نفس السيناريو: 1000 كرتونة × 10 كجم × 300 جنيه/طن، دخول 31 يناير، خروج 28 فبراير
+  const st = {
+    v: 2, store: 'الطحان',
+    types: [{ name: 'رنجة', kg: '10' }],
+    grades: ['درجة أولى'],
+    companies: [{ id: 'c1', name: 'شركة الحدود' }],
+    cons: [{ id: 'x1', company: 'c1', date: '2026-01-31', seq: 1, type: 'رنجة', grade: 'درجة أولى', kg: '10', cartons: 1000, prodDate: '' }],
+    issues: [{ id: 'x2', company: 'c1', date: '2026-02-28', seq: 2, lines: [{ type: 'رنجة', grade: 'درجة أولى', cartons: 1000 }] }],
+    price: { 'c1|2026-01': 300, 'c1|2026-02': 300 },
+    linePrice: {}, issued: {}, seq: 5, lastBackup: '', auth: null
+  };
+  const jan = core.invoiceData(st, 'c1', 2026, 1);
+  const feb = core.invoiceData(st, 'c1', 2026, 2);
+  assert.equal(jan.lines.length, 1);
+  assert.equal(jan.lines[0].cartons, 1000);
+  assert.equal(jan.lines[0].tons, 10);
+  assert.equal(jan.amount, 3000);
+  assert.equal(jan.lines[0].from, '2026-01-31');
+  assert.equal(jan.lines[0].to, '2026-02-28');
+  // فبراير: مفيش بضاعة، فالفاتورة فاضية — قبل الإصلاح كانت هتطلع 3000 كمان
+  assert.equal(feb.lines.length, 0);
+  assert.equal(feb.amount, 0);
+  assert.equal(jan.amount + feb.amount, 3000);
 });
 
 /* ============ 5) مبلغ الفاتورة ============ */
