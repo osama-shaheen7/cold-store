@@ -4,6 +4,22 @@ Windows desktop app for running a cold-storage facility (تبريد وتجميد
 
 It was built for a real cold-storage business and is in use there on version 1.0.7.
 
+## Demo data
+
+The app opens on an empty store. To see it working, load the demo data set in `demo/`: 12 client companies, 20 consignments across five product types, daily outbound from September to December 2026, and a price per ton for each month. Every company name in it is invented, and it holds no real people, phone numbers or addresses.
+
+To load it:
+
+1. Open the app and set a password.
+2. Go to الإعدادات والنسخ الاحتياطي (Settings) and press استرجاع.
+3. Pick `demo/coldstore-demo-restore.json`. The app checks the file's checksum and asks before replacing anything.
+
+`demo/coldstore-demo-state.json` is the same data as the raw document the app keeps under `coldstore.v2`, if you would rather seed it directly.
+
+![Companies and clients](screenshots/01-companies.png)
+![Daily outbound](screenshots/04-daily-outbound.png)
+![Monthly invoice](screenshots/05-invoice.png)
+
 ## What it does
 
 **Clients (العملاء).** Every client company has its own record: add, rename, delete. Everything else in the app hangs off a client.
@@ -45,6 +61,10 @@ The interface is Arabic, right to left, written in Egyptian Arabic.
 │   ├── logic.js             # pure business logic: aging, tonnage, invoice amounts
 │   ├── main.js              # Electron main process, window, save dialog, navigation locks
 │   └── preload.js           # one narrow bridge: backup-finished event
+├── demo/
+│   ├── coldstore-demo-restore.json  # demo data set, loaded from Settings → استرجاع
+│   └── coldstore-demo-state.json    # the same data as the raw coldstore.v2 document
+├── screenshots/             # app screens used by this README
 ├── test/
 │   └── app.test.js          # node:test suite: real calculations plus file checks
 ├── package.json
