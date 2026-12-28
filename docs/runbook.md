@@ -69,12 +69,33 @@ Tested:
   opened with the new machine password and the old one was refused.
 - The installer builds on GitHub's Windows runner from a tag, and the SHA256 in
   the release matches the published file.
+- Installing a new version's files over the previous version's with sample shop
+  data in place: two companies and one client, six inbound messages, six daily
+  outbound records, one day recorded as "no outbound", and a November invoice
+  recorded as delivered for 6,214.40. The stored data record was byte-identical
+  after the upgrade and every figure matched to the piaster, including the
+  1,214.40 due and the two line amounts, 770.40 and 444.00. The password kept
+  working and a wrong one was still refused. Putting the previous version's
+  files back over the new ones left the same figures, and data written by the
+  oldest build in the repository also opened in 1.0.7 with identical figures.
+  This was done with the same app code on Linux, replacing the program files by
+  hand; running the Windows installer itself is still untested, as below.
+
+The data is not stored next to the program. It lives in
+`%APPDATA%\الطحان - برنامج التلاجة`, which the installer does not touch, so
+replacing the program files leaves it alone. That folder is also why an
+uninstall keeps the data.
 
 Not tested, and this runbook does not claim otherwise:
 
-- Installing the new installer over an existing 1.0.7 install on a Windows
-  machine. There was no Windows machine available, so steps 2 and 3 above are
-  the documented procedure, not something that has been carried out.
-- The rollback in step 4 has not been carried out either.
+- Running the installer itself on a Windows machine: replacing files under
+  Program Files, the UAC prompt, the unsigned-app warning, the uninstall entry
+  and the shortcut. What has been carried out is the app-level upgrade above,
+  not the installer.
+- The paper comparison in step 3: the figures were compared between versions,
+  not against a paper invoice.
+- The uninstall and reinstall route in step 4 on Windows. Rolling back by
+  putting the previous version's files back has been carried out; going through
+  Windows Settings, Apps, Uninstall has not.
 - The installer is not code-signed, so Windows will keep warning on every
   install until it is.
