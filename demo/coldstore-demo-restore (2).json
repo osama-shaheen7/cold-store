@@ -1,0 +1,4539 @@
+{
+ "app": "coldstore",
+ "v": 2,
+ "savedAt": "2026-12-28T05:52:54.263Z",
+ "data": {
+  "v": 2,
+  "store": "الطحان",
+  "types": [
+   {
+    "name": "رنجة",
+    "kg": 20
+   },
+   {
+    "name": "ماكريل",
+    "kg": 20
+   },
+   {
+    "name": "سردين",
+    "kg": 15
+   },
+   {
+    "name": "شخورة",
+    "kg": 20
+   },
+   {
+    "name": "باغة",
+    "kg": 10
+   }
+  ],
+  "grades": [
+   "درجة أولى",
+   "درجة ثانية",
+   "درجة ثالثة"
+  ],
+  "companies": [
+   {
+    "id": "co01",
+    "name": "شركة موجة الشمال للأسماك المجمدة",
+    "created": "2025-11-03",
+    "kind": "company"
+   },
+   {
+    "id": "co02",
+    "name": "شركة دلتا البحر للأغذية المجمدة",
+    "created": "2025-12-08",
+    "kind": "company"
+   },
+   {
+    "id": "co03",
+    "name": "شركة مرجانة المتوسط للمنتجات البحرية",
+    "created": "2026-01-12",
+    "kind": "company"
+   },
+   {
+    "id": "co04",
+    "name": "شركة ساحل النور لتجارة الأسماك",
+    "created": "2026-01-26",
+    "kind": "company"
+   },
+   {
+    "id": "co05",
+    "name": "شركة الخليج الفضي للأسماك المجمدة",
+    "created": "2026-02-09",
+    "kind": "company"
+   },
+   {
+    "id": "co06",
+    "name": "شركة فيروز الموج للتجارة الغذائية",
+    "created": "2026-02-23",
+    "kind": "company"
+   },
+   {
+    "id": "co07",
+    "name": "شركة لؤلؤة الميناء للمنتجات البحرية",
+    "created": "2026-03-09",
+    "kind": "company"
+   },
+   {
+    "id": "co08",
+    "name": "شركة عنبر الساحل للأسماك المجمدة",
+    "created": "2026-03-23",
+    "kind": "company"
+   },
+   {
+    "id": "co09",
+    "name": "شركة زبرجد البحر للتجارة الغذائية",
+    "created": "2026-04-06",
+    "kind": "company"
+   },
+   {
+    "id": "co10",
+    "name": "شركة ياقوت الميناء للأسماك المجمدة",
+    "created": "2026-04-20",
+    "kind": "company"
+   },
+   {
+    "id": "co11",
+    "name": "شركة نسيم البرلس للمنتجات البحرية",
+    "created": "2026-05-11",
+    "kind": "company"
+   },
+   {
+    "id": "co12",
+    "name": "شركة أمواج الفيروز للأغذية المجمدة",
+    "created": "2026-06-01",
+    "kind": "company"
+   }
+  ],
+  "cons": [
+   {
+    "id": "in001",
+    "seq": 1,
+    "company": "co01",
+    "type": "رنجة",
+    "grade": "درجة أولى",
+    "kg": 20,
+    "cartons": 2050,
+    "date": "2026-08-03",
+    "prodDate": "2026-07-27",
+    "handlingAmount": 30750
+   },
+   {
+    "id": "in002",
+    "seq": 2,
+    "company": "co02",
+    "type": "ماكريل",
+    "grade": "درجة ثانية",
+    "kg": 20,
+    "cartons": 2150,
+    "date": "2026-08-06",
+    "prodDate": "2026-07-29",
+    "handlingAmount": 34400
+   },
+   {
+    "id": "in003",
+    "seq": 3,
+    "company": "co03",
+    "type": "شخورة",
+    "grade": "درجة أولى",
+    "kg": 20,
+    "cartons": 1950,
+    "date": "2026-08-10",
+    "prodDate": "2026-08-01",
+    "handlingAmount": 33150
+   },
+   {
+    "id": "in004",
+    "seq": 4,
+    "company": "co04",
+    "type": "رنجة",
+    "grade": "درجة ثانية",
+    "kg": 20,
+    "cartons": 2250,
+    "date": "2026-08-13",
+    "prodDate": "2026-08-03",
+    "handlingAmount": 40500
+   },
+   {
+    "id": "in005",
+    "seq": 5,
+    "company": "co05",
+    "type": "ماكريل",
+    "grade": "درجة أولى",
+    "kg": 20,
+    "cartons": 1750,
+    "date": "2026-09-02",
+    "prodDate": "2026-08-22",
+    "handlingAmount": 24500
+   },
+   {
+    "id": "in006",
+    "seq": 6,
+    "company": "co06",
+    "type": "سردين",
+    "grade": "درجة أولى",
+    "kg": 15,
+    "cartons": 1700,
+    "date": "2026-09-05",
+    "prodDate": "2026-08-24",
+    "handlingAmount": 25500
+   },
+   {
+    "id": "in007",
+    "seq": 7,
+    "company": "co07",
+    "type": "شخورة",
+    "grade": "درجة ثانية",
+    "kg": 20,
+    "cartons": 1650,
+    "date": "2026-09-09",
+    "prodDate": "2026-08-27",
+    "handlingAmount": 26400
+   },
+   {
+    "id": "in008",
+    "seq": 8,
+    "company": "co08",
+    "type": "باغة",
+    "grade": "درجة أولى",
+    "kg": 10,
+    "cartons": 2350,
+    "date": "2026-09-12",
+    "prodDate": "2026-08-29",
+    "handlingAmount": 39950
+   },
+   {
+    "id": "in009",
+    "seq": 9,
+    "company": "co09",
+    "type": "سردين",
+    "grade": "درجة ثانية",
+    "kg": 15,
+    "cartons": 1550,
+    "date": "2026-10-03",
+    "prodDate": "2026-09-27",
+    "handlingAmount": 27900
+   },
+   {
+    "id": "in010",
+    "seq": 10,
+    "company": "co10",
+    "type": "رنجة",
+    "grade": "درجة أولى",
+    "kg": 20,
+    "cartons": 1400,
+    "date": "2026-10-06",
+    "prodDate": "2026-09-29",
+    "handlingAmount": 19600
+   },
+   {
+    "id": "in011",
+    "seq": 11,
+    "company": "co11",
+    "type": "ماكريل",
+    "grade": "درجة ثانية",
+    "kg": 20,
+    "cartons": 1450,
+    "date": "2026-10-10",
+    "prodDate": "2026-10-02",
+    "handlingAmount": 21750
+   },
+   {
+    "id": "in012",
+    "seq": 12,
+    "company": "co12",
+    "type": "شخورة",
+    "grade": "درجة أولى",
+    "kg": 20,
+    "cartons": 1350,
+    "date": "2026-10-13",
+    "prodDate": "2026-10-04",
+    "handlingAmount": 21600
+   },
+   {
+    "id": "in013",
+    "seq": 13,
+    "company": "co01",
+    "type": "باغة",
+    "grade": "درجة أولى",
+    "kg": 10,
+    "cartons": 1600,
+    "date": "2026-11-03",
+    "prodDate": "2026-10-24",
+    "handlingAmount": 27200
+   },
+   {
+    "id": "in014",
+    "seq": 14,
+    "company": "co02",
+    "type": "سردين",
+    "grade": "درجة أولى",
+    "kg": 15,
+    "cartons": 1200,
+    "date": "2026-11-06",
+    "prodDate": "2026-10-26",
+    "handlingAmount": 21600
+   },
+   {
+    "id": "in015",
+    "seq": 15,
+    "company": "co03",
+    "type": "باغة",
+    "grade": "درجة ثانية",
+    "kg": 10,
+    "cartons": 1550,
+    "date": "2026-11-10",
+    "prodDate": "2026-10-29",
+    "handlingAmount": 21700
+   },
+   {
+    "id": "in016",
+    "seq": 16,
+    "company": "co04",
+    "type": "سردين",
+    "grade": "درجة ثانية",
+    "kg": 15,
+    "cartons": 1200,
+    "date": "2026-11-13",
+    "prodDate": "2026-10-31",
+    "handlingAmount": 18000
+   },
+   {
+    "id": "in017",
+    "seq": 17,
+    "company": "co05",
+    "type": "باغة",
+    "grade": "درجة ثانية",
+    "kg": 10,
+    "cartons": 1550,
+    "date": "2026-12-01",
+    "prodDate": "2026-11-17",
+    "handlingAmount": 24800
+   },
+   {
+    "id": "in018",
+    "seq": 18,
+    "company": "co06",
+    "type": "باغة",
+    "grade": "درجة أولى",
+    "kg": 10,
+    "cartons": 1520,
+    "date": "2026-12-03",
+    "prodDate": "2026-11-27",
+    "handlingAmount": 25840
+   },
+   {
+    "id": "in019",
+    "seq": 19,
+    "company": "co07",
+    "type": "سردين",
+    "grade": "درجة أولى",
+    "kg": 15,
+    "cartons": 1200,
+    "date": "2026-12-05",
+    "prodDate": "2026-11-28",
+    "handlingAmount": 21600
+   },
+   {
+    "id": "in020",
+    "seq": 20,
+    "company": "co08",
+    "type": "سردين",
+    "grade": "درجة ثانية",
+    "kg": 15,
+    "cartons": 1200,
+    "date": "2026-12-07",
+    "prodDate": "2026-11-29",
+    "handlingAmount": 16800
+   }
+  ],
+  "issues": [
+   {
+    "id": "out001",
+    "seq": 101,
+    "company": "co01",
+    "date": "2026-09-02",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة أولى",
+      "cartons": 43
+     }
+    ]
+   },
+   {
+    "id": "out002",
+    "seq": 102,
+    "company": "co04",
+    "date": "2026-09-02",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة ثانية",
+      "cartons": 46
+     }
+    ]
+   },
+   {
+    "id": "out003",
+    "seq": 103,
+    "company": "co02",
+    "date": "2026-09-03",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة ثانية",
+      "cartons": 47
+     }
+    ]
+   },
+   {
+    "id": "out004",
+    "seq": 104,
+    "company": "co03",
+    "date": "2026-09-04",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة أولى",
+      "cartons": 41
+     }
+    ]
+   },
+   {
+    "id": "out005",
+    "seq": 105,
+    "company": "co01",
+    "date": "2026-09-05",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة أولى",
+      "cartons": 37
+     }
+    ]
+   },
+   {
+    "id": "out006",
+    "seq": 106,
+    "company": "co04",
+    "date": "2026-09-05",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة ثانية",
+      "cartons": 49
+     }
+    ]
+   },
+   {
+    "id": "out007",
+    "seq": 107,
+    "company": "co02",
+    "date": "2026-09-06",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة ثانية",
+      "cartons": 41
+     }
+    ]
+   },
+   {
+    "id": "out008",
+    "seq": 108,
+    "company": "co03",
+    "date": "2026-09-07",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة أولى",
+      "cartons": 36
+     }
+    ]
+   },
+   {
+    "id": "out009",
+    "seq": 109,
+    "company": "co01",
+    "date": "2026-09-08",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة أولى",
+      "cartons": 40
+     }
+    ]
+   },
+   {
+    "id": "out010",
+    "seq": 110,
+    "company": "co04",
+    "date": "2026-09-08",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة ثانية",
+      "cartons": 43
+     }
+    ]
+   },
+   {
+    "id": "out011",
+    "seq": 111,
+    "company": "co02",
+    "date": "2026-09-09",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة ثانية",
+      "cartons": 44
+     }
+    ]
+   },
+   {
+    "id": "out012",
+    "seq": 112,
+    "company": "co03",
+    "date": "2026-09-10",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة أولى",
+      "cartons": 39
+     }
+    ]
+   },
+   {
+    "id": "out013",
+    "seq": 113,
+    "company": "co01",
+    "date": "2026-09-11",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة أولى",
+      "cartons": 43
+     }
+    ]
+   },
+   {
+    "id": "out014",
+    "seq": 114,
+    "company": "co04",
+    "date": "2026-09-11",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة ثانية",
+      "cartons": 46
+     }
+    ]
+   },
+   {
+    "id": "out015",
+    "seq": 115,
+    "company": "co02",
+    "date": "2026-09-12",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة ثانية",
+      "cartons": 47
+     }
+    ]
+   },
+   {
+    "id": "out016",
+    "seq": 116,
+    "company": "co03",
+    "date": "2026-09-13",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة أولى",
+      "cartons": 41
+     }
+    ]
+   },
+   {
+    "id": "out017",
+    "seq": 117,
+    "company": "co01",
+    "date": "2026-09-14",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة أولى",
+      "cartons": 37
+     }
+    ]
+   },
+   {
+    "id": "out018",
+    "seq": 118,
+    "company": "co04",
+    "date": "2026-09-14",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة ثانية",
+      "cartons": 49
+     }
+    ]
+   },
+   {
+    "id": "out019",
+    "seq": 119,
+    "company": "co02",
+    "date": "2026-09-15",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة ثانية",
+      "cartons": 41
+     }
+    ]
+   },
+   {
+    "id": "out020",
+    "seq": 120,
+    "company": "co03",
+    "date": "2026-09-16",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة أولى",
+      "cartons": 36
+     }
+    ]
+   },
+   {
+    "id": "out021",
+    "seq": 121,
+    "company": "co01",
+    "date": "2026-09-17",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة أولى",
+      "cartons": 40
+     }
+    ]
+   },
+   {
+    "id": "out022",
+    "seq": 122,
+    "company": "co04",
+    "date": "2026-09-17",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة ثانية",
+      "cartons": 43
+     }
+    ]
+   },
+   {
+    "id": "out023",
+    "seq": 123,
+    "company": "co02",
+    "date": "2026-09-18",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة ثانية",
+      "cartons": 44
+     }
+    ]
+   },
+   {
+    "id": "out024",
+    "seq": 124,
+    "company": "co03",
+    "date": "2026-09-19",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة أولى",
+      "cartons": 39
+     }
+    ]
+   },
+   {
+    "id": "out025",
+    "seq": 125,
+    "company": "co01",
+    "date": "2026-09-20",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة أولى",
+      "cartons": 43
+     }
+    ]
+   },
+   {
+    "id": "out026",
+    "seq": 126,
+    "company": "co04",
+    "date": "2026-09-20",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة ثانية",
+      "cartons": 46
+     }
+    ]
+   },
+   {
+    "id": "out027",
+    "seq": 127,
+    "company": "co02",
+    "date": "2026-09-21",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة ثانية",
+      "cartons": 47
+     }
+    ]
+   },
+   {
+    "id": "out028",
+    "seq": 128,
+    "company": "co03",
+    "date": "2026-09-22",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة أولى",
+      "cartons": 41
+     }
+    ]
+   },
+   {
+    "id": "out029",
+    "seq": 129,
+    "company": "co01",
+    "date": "2026-09-23",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة أولى",
+      "cartons": 37
+     }
+    ]
+   },
+   {
+    "id": "out030",
+    "seq": 130,
+    "company": "co04",
+    "date": "2026-09-23",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة ثانية",
+      "cartons": 49
+     }
+    ]
+   },
+   {
+    "id": "out031",
+    "seq": 131,
+    "company": "co02",
+    "date": "2026-09-24",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة ثانية",
+      "cartons": 41
+     }
+    ]
+   },
+   {
+    "id": "out032",
+    "seq": 132,
+    "company": "co03",
+    "date": "2026-09-25",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة أولى",
+      "cartons": 36
+     }
+    ]
+   },
+   {
+    "id": "out033",
+    "seq": 133,
+    "company": "co01",
+    "date": "2026-10-02",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة أولى",
+      "cartons": 38
+     }
+    ]
+   },
+   {
+    "id": "out034",
+    "seq": 134,
+    "company": "co04",
+    "date": "2026-10-02",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة ثانية",
+      "cartons": 50
+     }
+    ]
+   },
+   {
+    "id": "out035",
+    "seq": 135,
+    "company": "co07",
+    "date": "2026-10-02",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة ثانية",
+      "cartons": 38
+     }
+    ]
+   },
+   {
+    "id": "out036",
+    "seq": 136,
+    "company": "co02",
+    "date": "2026-10-03",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة ثانية",
+      "cartons": 41
+     }
+    ]
+   },
+   {
+    "id": "out037",
+    "seq": 137,
+    "company": "co05",
+    "date": "2026-10-03",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة أولى",
+      "cartons": 38
+     }
+    ]
+   },
+   {
+    "id": "out038",
+    "seq": 138,
+    "company": "co08",
+    "date": "2026-10-03",
+    "lines": [
+     {
+      "type": "باغة",
+      "grade": "درجة أولى",
+      "cartons": 39
+     }
+    ]
+   },
+   {
+    "id": "out039",
+    "seq": 139,
+    "company": "co03",
+    "date": "2026-10-04",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة أولى",
+      "cartons": 37
+     }
+    ]
+   },
+   {
+    "id": "out040",
+    "seq": 140,
+    "company": "co06",
+    "date": "2026-10-04",
+    "lines": [
+     {
+      "type": "سردين",
+      "grade": "درجة أولى",
+      "cartons": 28
+     }
+    ]
+   },
+   {
+    "id": "out041",
+    "seq": 141,
+    "company": "co01",
+    "date": "2026-10-05",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة أولى",
+      "cartons": 41
+     }
+    ]
+   },
+   {
+    "id": "out042",
+    "seq": 142,
+    "company": "co04",
+    "date": "2026-10-05",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة ثانية",
+      "cartons": 44
+     }
+    ]
+   },
+   {
+    "id": "out043",
+    "seq": 143,
+    "company": "co07",
+    "date": "2026-10-05",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة ثانية",
+      "cartons": 33
+     }
+    ]
+   },
+   {
+    "id": "out044",
+    "seq": 144,
+    "company": "co02",
+    "date": "2026-10-06",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة ثانية",
+      "cartons": 44
+     }
+    ]
+   },
+   {
+    "id": "out045",
+    "seq": 145,
+    "company": "co05",
+    "date": "2026-10-06",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة أولى",
+      "cartons": 41
+     }
+    ]
+   },
+   {
+    "id": "out046",
+    "seq": 146,
+    "company": "co08",
+    "date": "2026-10-06",
+    "lines": [
+     {
+      "type": "باغة",
+      "grade": "درجة أولى",
+      "cartons": 34
+     }
+    ]
+   },
+   {
+    "id": "out047",
+    "seq": 147,
+    "company": "co03",
+    "date": "2026-10-07",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة أولى",
+      "cartons": 39
+     }
+    ]
+   },
+   {
+    "id": "out048",
+    "seq": 148,
+    "company": "co06",
+    "date": "2026-10-07",
+    "lines": [
+     {
+      "type": "سردين",
+      "grade": "درجة أولى",
+      "cartons": 30
+     }
+    ]
+   },
+   {
+    "id": "out049",
+    "seq": 149,
+    "company": "co01",
+    "date": "2026-10-08",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة أولى",
+      "cartons": 44
+     }
+    ]
+   },
+   {
+    "id": "out050",
+    "seq": 150,
+    "company": "co04",
+    "date": "2026-10-08",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة ثانية",
+      "cartons": 47
+     }
+    ]
+   },
+   {
+    "id": "out051",
+    "seq": 151,
+    "company": "co07",
+    "date": "2026-10-08",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة ثانية",
+      "cartons": 36
+     }
+    ]
+   },
+   {
+    "id": "out052",
+    "seq": 152,
+    "company": "co02",
+    "date": "2026-10-09",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة ثانية",
+      "cartons": 48
+     }
+    ]
+   },
+   {
+    "id": "out053",
+    "seq": 153,
+    "company": "co05",
+    "date": "2026-10-09",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة أولى",
+      "cartons": 43
+     }
+    ]
+   },
+   {
+    "id": "out054",
+    "seq": 154,
+    "company": "co08",
+    "date": "2026-10-09",
+    "lines": [
+     {
+      "type": "باغة",
+      "grade": "درجة أولى",
+      "cartons": 36
+     }
+    ]
+   },
+   {
+    "id": "out055",
+    "seq": 155,
+    "company": "co03",
+    "date": "2026-10-10",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة أولى",
+      "cartons": 34
+     }
+    ]
+   },
+   {
+    "id": "out056",
+    "seq": 156,
+    "company": "co06",
+    "date": "2026-10-10",
+    "lines": [
+     {
+      "type": "سردين",
+      "grade": "درجة أولى",
+      "cartons": 32
+     }
+    ]
+   },
+   {
+    "id": "out057",
+    "seq": 157,
+    "company": "co01",
+    "date": "2026-10-11",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة أولى",
+      "cartons": 38
+     }
+    ]
+   },
+   {
+    "id": "out058",
+    "seq": 158,
+    "company": "co04",
+    "date": "2026-10-11",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة ثانية",
+      "cartons": 50
+     }
+    ]
+   },
+   {
+    "id": "out059",
+    "seq": 159,
+    "company": "co07",
+    "date": "2026-10-11",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة ثانية",
+      "cartons": 38
+     }
+    ]
+   },
+   {
+    "id": "out060",
+    "seq": 160,
+    "company": "co02",
+    "date": "2026-10-12",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة ثانية",
+      "cartons": 41
+     }
+    ]
+   },
+   {
+    "id": "out061",
+    "seq": 161,
+    "company": "co05",
+    "date": "2026-10-12",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة أولى",
+      "cartons": 38
+     }
+    ]
+   },
+   {
+    "id": "out062",
+    "seq": 162,
+    "company": "co08",
+    "date": "2026-10-12",
+    "lines": [
+     {
+      "type": "باغة",
+      "grade": "درجة أولى",
+      "cartons": 39
+     }
+    ]
+   },
+   {
+    "id": "out063",
+    "seq": 163,
+    "company": "co03",
+    "date": "2026-10-13",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة أولى",
+      "cartons": 37
+     }
+    ]
+   },
+   {
+    "id": "out064",
+    "seq": 164,
+    "company": "co06",
+    "date": "2026-10-13",
+    "lines": [
+     {
+      "type": "سردين",
+      "grade": "درجة أولى",
+      "cartons": 28
+     }
+    ]
+   },
+   {
+    "id": "out065",
+    "seq": 165,
+    "company": "co01",
+    "date": "2026-10-14",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة أولى",
+      "cartons": 41
+     }
+    ]
+   },
+   {
+    "id": "out066",
+    "seq": 166,
+    "company": "co04",
+    "date": "2026-10-14",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة ثانية",
+      "cartons": 44
+     }
+    ]
+   },
+   {
+    "id": "out067",
+    "seq": 167,
+    "company": "co07",
+    "date": "2026-10-14",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة ثانية",
+      "cartons": 33
+     }
+    ]
+   },
+   {
+    "id": "out068",
+    "seq": 168,
+    "company": "co02",
+    "date": "2026-10-15",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة ثانية",
+      "cartons": 44
+     }
+    ]
+   },
+   {
+    "id": "out069",
+    "seq": 169,
+    "company": "co05",
+    "date": "2026-10-15",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة أولى",
+      "cartons": 41
+     }
+    ]
+   },
+   {
+    "id": "out070",
+    "seq": 170,
+    "company": "co08",
+    "date": "2026-10-15",
+    "lines": [
+     {
+      "type": "باغة",
+      "grade": "درجة أولى",
+      "cartons": 34
+     }
+    ]
+   },
+   {
+    "id": "out071",
+    "seq": 171,
+    "company": "co03",
+    "date": "2026-10-16",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة أولى",
+      "cartons": 39
+     }
+    ]
+   },
+   {
+    "id": "out072",
+    "seq": 172,
+    "company": "co06",
+    "date": "2026-10-16",
+    "lines": [
+     {
+      "type": "سردين",
+      "grade": "درجة أولى",
+      "cartons": 30
+     }
+    ]
+   },
+   {
+    "id": "out073",
+    "seq": 173,
+    "company": "co01",
+    "date": "2026-10-17",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة أولى",
+      "cartons": 44
+     }
+    ]
+   },
+   {
+    "id": "out074",
+    "seq": 174,
+    "company": "co04",
+    "date": "2026-10-17",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة ثانية",
+      "cartons": 47
+     }
+    ]
+   },
+   {
+    "id": "out075",
+    "seq": 175,
+    "company": "co07",
+    "date": "2026-10-17",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة ثانية",
+      "cartons": 36
+     }
+    ]
+   },
+   {
+    "id": "out076",
+    "seq": 176,
+    "company": "co02",
+    "date": "2026-10-18",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة ثانية",
+      "cartons": 48
+     }
+    ]
+   },
+   {
+    "id": "out077",
+    "seq": 177,
+    "company": "co05",
+    "date": "2026-10-18",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة أولى",
+      "cartons": 43
+     }
+    ]
+   },
+   {
+    "id": "out078",
+    "seq": 178,
+    "company": "co08",
+    "date": "2026-10-18",
+    "lines": [
+     {
+      "type": "باغة",
+      "grade": "درجة أولى",
+      "cartons": 36
+     }
+    ]
+   },
+   {
+    "id": "out079",
+    "seq": 179,
+    "company": "co03",
+    "date": "2026-10-19",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة أولى",
+      "cartons": 34
+     }
+    ]
+   },
+   {
+    "id": "out080",
+    "seq": 180,
+    "company": "co06",
+    "date": "2026-10-19",
+    "lines": [
+     {
+      "type": "سردين",
+      "grade": "درجة أولى",
+      "cartons": 32
+     }
+    ]
+   },
+   {
+    "id": "out081",
+    "seq": 181,
+    "company": "co01",
+    "date": "2026-10-20",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة أولى",
+      "cartons": 38
+     }
+    ]
+   },
+   {
+    "id": "out082",
+    "seq": 182,
+    "company": "co04",
+    "date": "2026-10-20",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة ثانية",
+      "cartons": 50
+     }
+    ]
+   },
+   {
+    "id": "out083",
+    "seq": 183,
+    "company": "co07",
+    "date": "2026-10-20",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة ثانية",
+      "cartons": 38
+     }
+    ]
+   },
+   {
+    "id": "out084",
+    "seq": 184,
+    "company": "co02",
+    "date": "2026-10-21",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة ثانية",
+      "cartons": 41
+     }
+    ]
+   },
+   {
+    "id": "out085",
+    "seq": 185,
+    "company": "co05",
+    "date": "2026-10-21",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة أولى",
+      "cartons": 38
+     }
+    ]
+   },
+   {
+    "id": "out086",
+    "seq": 186,
+    "company": "co08",
+    "date": "2026-10-21",
+    "lines": [
+     {
+      "type": "باغة",
+      "grade": "درجة أولى",
+      "cartons": 39
+     }
+    ]
+   },
+   {
+    "id": "out087",
+    "seq": 187,
+    "company": "co03",
+    "date": "2026-10-22",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة أولى",
+      "cartons": 37
+     }
+    ]
+   },
+   {
+    "id": "out088",
+    "seq": 188,
+    "company": "co06",
+    "date": "2026-10-22",
+    "lines": [
+     {
+      "type": "سردين",
+      "grade": "درجة أولى",
+      "cartons": 28
+     }
+    ]
+   },
+   {
+    "id": "out089",
+    "seq": 189,
+    "company": "co01",
+    "date": "2026-10-23",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة أولى",
+      "cartons": 41
+     }
+    ]
+   },
+   {
+    "id": "out090",
+    "seq": 190,
+    "company": "co04",
+    "date": "2026-10-23",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة ثانية",
+      "cartons": 44
+     }
+    ]
+   },
+   {
+    "id": "out091",
+    "seq": 191,
+    "company": "co07",
+    "date": "2026-10-23",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة ثانية",
+      "cartons": 33
+     }
+    ]
+   },
+   {
+    "id": "out092",
+    "seq": 192,
+    "company": "co02",
+    "date": "2026-10-24",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة ثانية",
+      "cartons": 44
+     }
+    ]
+   },
+   {
+    "id": "out093",
+    "seq": 193,
+    "company": "co05",
+    "date": "2026-10-24",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة أولى",
+      "cartons": 41
+     }
+    ]
+   },
+   {
+    "id": "out094",
+    "seq": 194,
+    "company": "co08",
+    "date": "2026-10-24",
+    "lines": [
+     {
+      "type": "باغة",
+      "grade": "درجة أولى",
+      "cartons": 34
+     }
+    ]
+   },
+   {
+    "id": "out095",
+    "seq": 195,
+    "company": "co03",
+    "date": "2026-10-25",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة أولى",
+      "cartons": 39
+     }
+    ]
+   },
+   {
+    "id": "out096",
+    "seq": 196,
+    "company": "co06",
+    "date": "2026-10-25",
+    "lines": [
+     {
+      "type": "سردين",
+      "grade": "درجة أولى",
+      "cartons": 30
+     }
+    ]
+   },
+   {
+    "id": "out097",
+    "seq": 197,
+    "company": "co01",
+    "date": "2026-11-02",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة أولى",
+      "cartons": 42
+     }
+    ]
+   },
+   {
+    "id": "out098",
+    "seq": 198,
+    "company": "co04",
+    "date": "2026-11-02",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة ثانية",
+      "cartons": 45
+     }
+    ]
+   },
+   {
+    "id": "out099",
+    "seq": 199,
+    "company": "co07",
+    "date": "2026-11-02",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة ثانية",
+      "cartons": 34
+     }
+    ]
+   },
+   {
+    "id": "out100",
+    "seq": 200,
+    "company": "co10",
+    "date": "2026-11-02",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة أولى",
+      "cartons": 45
+     }
+    ]
+   },
+   {
+    "id": "out101",
+    "seq": 201,
+    "company": "co02",
+    "date": "2026-11-03",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة ثانية",
+      "cartons": 45
+     }
+    ]
+   },
+   {
+    "id": "out102",
+    "seq": 202,
+    "company": "co05",
+    "date": "2026-11-03",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة أولى",
+      "cartons": 41
+     }
+    ]
+   },
+   {
+    "id": "out103",
+    "seq": 203,
+    "company": "co08",
+    "date": "2026-11-03",
+    "lines": [
+     {
+      "type": "باغة",
+      "grade": "درجة أولى",
+      "cartons": 35
+     }
+    ]
+   },
+   {
+    "id": "out104",
+    "seq": 204,
+    "company": "co11",
+    "date": "2026-11-03",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة ثانية",
+      "cartons": 39
+     }
+    ]
+   },
+   {
+    "id": "out105",
+    "seq": 205,
+    "company": "co03",
+    "date": "2026-11-04",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة أولى",
+      "cartons": 40
+     }
+    ]
+   },
+   {
+    "id": "out106",
+    "seq": 206,
+    "company": "co06",
+    "date": "2026-11-04",
+    "lines": [
+     {
+      "type": "سردين",
+      "grade": "درجة أولى",
+      "cartons": 31
+     }
+    ]
+   },
+   {
+    "id": "out107",
+    "seq": 207,
+    "company": "co09",
+    "date": "2026-11-04",
+    "lines": [
+     {
+      "type": "سردين",
+      "grade": "درجة ثانية",
+      "cartons": 33
+     }
+    ]
+   },
+   {
+    "id": "out108",
+    "seq": 208,
+    "company": "co12",
+    "date": "2026-11-04",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة أولى",
+      "cartons": 36
+     }
+    ]
+   },
+   {
+    "id": "out109",
+    "seq": 209,
+    "company": "co01",
+    "date": "2026-11-05",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة أولى",
+      "cartons": 44
+     }
+    ]
+   },
+   {
+    "id": "out110",
+    "seq": 210,
+    "company": "co04",
+    "date": "2026-11-05",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة ثانية",
+      "cartons": 48
+     }
+    ]
+   },
+   {
+    "id": "out111",
+    "seq": 211,
+    "company": "co07",
+    "date": "2026-11-05",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة ثانية",
+      "cartons": 36
+     }
+    ]
+   },
+   {
+    "id": "out112",
+    "seq": 212,
+    "company": "co10",
+    "date": "2026-11-05",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة أولى",
+      "cartons": 40
+     }
+    ]
+   },
+   {
+    "id": "out113",
+    "seq": 213,
+    "company": "co02",
+    "date": "2026-11-06",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة ثانية",
+      "cartons": 39
+     }
+    ]
+   },
+   {
+    "id": "out114",
+    "seq": 214,
+    "company": "co05",
+    "date": "2026-11-06",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة أولى",
+      "cartons": 44
+     }
+    ]
+   },
+   {
+    "id": "out115",
+    "seq": 215,
+    "company": "co08",
+    "date": "2026-11-06",
+    "lines": [
+     {
+      "type": "باغة",
+      "grade": "درجة أولى",
+      "cartons": 37
+     }
+    ]
+   },
+   {
+    "id": "out116",
+    "seq": 216,
+    "company": "co11",
+    "date": "2026-11-06",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة ثانية",
+      "cartons": 42
+     }
+    ]
+   },
+   {
+    "id": "out117",
+    "seq": 217,
+    "company": "co03",
+    "date": "2026-11-07",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة أولى",
+      "cartons": 35
+     }
+    ]
+   },
+   {
+    "id": "out118",
+    "seq": 218,
+    "company": "co06",
+    "date": "2026-11-07",
+    "lines": [
+     {
+      "type": "سردين",
+      "grade": "درجة أولى",
+      "cartons": 33
+     }
+    ]
+   },
+   {
+    "id": "out119",
+    "seq": 219,
+    "company": "co09",
+    "date": "2026-11-07",
+    "lines": [
+     {
+      "type": "سردين",
+      "grade": "درجة ثانية",
+      "cartons": 35
+     }
+    ]
+   },
+   {
+    "id": "out120",
+    "seq": 220,
+    "company": "co12",
+    "date": "2026-11-07",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة أولى",
+      "cartons": 38
+     }
+    ]
+   },
+   {
+    "id": "out121",
+    "seq": 221,
+    "company": "co01",
+    "date": "2026-11-08",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة أولى",
+      "cartons": 39
+     },
+     {
+      "type": "باغة",
+      "grade": "درجة أولى",
+      "cartons": 8
+     }
+    ]
+   },
+   {
+    "id": "out122",
+    "seq": 222,
+    "company": "co04",
+    "date": "2026-11-08",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة ثانية",
+      "cartons": 41
+     }
+    ]
+   },
+   {
+    "id": "out123",
+    "seq": 223,
+    "company": "co07",
+    "date": "2026-11-08",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة ثانية",
+      "cartons": 39
+     }
+    ]
+   },
+   {
+    "id": "out124",
+    "seq": 224,
+    "company": "co10",
+    "date": "2026-11-08",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة أولى",
+      "cartons": 42
+     }
+    ]
+   },
+   {
+    "id": "out125",
+    "seq": 225,
+    "company": "co02",
+    "date": "2026-11-09",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة ثانية",
+      "cartons": 42
+     },
+     {
+      "type": "سردين",
+      "grade": "درجة أولى",
+      "cartons": 10
+     }
+    ]
+   },
+   {
+    "id": "out126",
+    "seq": 226,
+    "company": "co05",
+    "date": "2026-11-09",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة أولى",
+      "cartons": 38
+     }
+    ]
+   },
+   {
+    "id": "out127",
+    "seq": 227,
+    "company": "co08",
+    "date": "2026-11-09",
+    "lines": [
+     {
+      "type": "باغة",
+      "grade": "درجة أولى",
+      "cartons": 40
+     }
+    ]
+   },
+   {
+    "id": "out128",
+    "seq": 228,
+    "company": "co11",
+    "date": "2026-11-09",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة ثانية",
+      "cartons": 45
+     }
+    ]
+   },
+   {
+    "id": "out129",
+    "seq": 229,
+    "company": "co03",
+    "date": "2026-11-10",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة أولى",
+      "cartons": 38
+     }
+    ]
+   },
+   {
+    "id": "out130",
+    "seq": 230,
+    "company": "co06",
+    "date": "2026-11-10",
+    "lines": [
+     {
+      "type": "سردين",
+      "grade": "درجة أولى",
+      "cartons": 29
+     }
+    ]
+   },
+   {
+    "id": "out131",
+    "seq": 231,
+    "company": "co09",
+    "date": "2026-11-10",
+    "lines": [
+     {
+      "type": "سردين",
+      "grade": "درجة ثانية",
+      "cartons": 30
+     }
+    ]
+   },
+   {
+    "id": "out132",
+    "seq": 232,
+    "company": "co12",
+    "date": "2026-11-10",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة أولى",
+      "cartons": 41
+     }
+    ]
+   },
+   {
+    "id": "out133",
+    "seq": 233,
+    "company": "co01",
+    "date": "2026-11-11",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة أولى",
+      "cartons": 42
+     },
+     {
+      "type": "باغة",
+      "grade": "درجة أولى",
+      "cartons": 7
+     }
+    ]
+   },
+   {
+    "id": "out134",
+    "seq": 234,
+    "company": "co04",
+    "date": "2026-11-11",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة ثانية",
+      "cartons": 45
+     }
+    ]
+   },
+   {
+    "id": "out135",
+    "seq": 235,
+    "company": "co07",
+    "date": "2026-11-11",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة ثانية",
+      "cartons": 34
+     }
+    ]
+   },
+   {
+    "id": "out136",
+    "seq": 236,
+    "company": "co10",
+    "date": "2026-11-11",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة أولى",
+      "cartons": 45
+     }
+    ]
+   },
+   {
+    "id": "out137",
+    "seq": 237,
+    "company": "co02",
+    "date": "2026-11-12",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة ثانية",
+      "cartons": 45
+     },
+     {
+      "type": "سردين",
+      "grade": "درجة أولى",
+      "cartons": 11
+     }
+    ]
+   },
+   {
+    "id": "out138",
+    "seq": 238,
+    "company": "co05",
+    "date": "2026-11-12",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة أولى",
+      "cartons": 41
+     }
+    ]
+   },
+   {
+    "id": "out139",
+    "seq": 239,
+    "company": "co08",
+    "date": "2026-11-12",
+    "lines": [
+     {
+      "type": "باغة",
+      "grade": "درجة أولى",
+      "cartons": 35
+     }
+    ]
+   },
+   {
+    "id": "out140",
+    "seq": 240,
+    "company": "co11",
+    "date": "2026-11-12",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة ثانية",
+      "cartons": 39
+     }
+    ]
+   },
+   {
+    "id": "out141",
+    "seq": 241,
+    "company": "co03",
+    "date": "2026-11-13",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة أولى",
+      "cartons": 40
+     },
+     {
+      "type": "باغة",
+      "grade": "درجة ثانية",
+      "cartons": 8
+     }
+    ]
+   },
+   {
+    "id": "out142",
+    "seq": 242,
+    "company": "co06",
+    "date": "2026-11-13",
+    "lines": [
+     {
+      "type": "سردين",
+      "grade": "درجة أولى",
+      "cartons": 31
+     }
+    ]
+   },
+   {
+    "id": "out143",
+    "seq": 243,
+    "company": "co09",
+    "date": "2026-11-13",
+    "lines": [
+     {
+      "type": "سردين",
+      "grade": "درجة ثانية",
+      "cartons": 33
+     }
+    ]
+   },
+   {
+    "id": "out144",
+    "seq": 244,
+    "company": "co12",
+    "date": "2026-11-13",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة أولى",
+      "cartons": 36
+     }
+    ]
+   },
+   {
+    "id": "out145",
+    "seq": 245,
+    "company": "co01",
+    "date": "2026-11-14",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة أولى",
+      "cartons": 44
+     },
+     {
+      "type": "باغة",
+      "grade": "درجة أولى",
+      "cartons": 7
+     }
+    ]
+   },
+   {
+    "id": "out146",
+    "seq": 246,
+    "company": "co04",
+    "date": "2026-11-14",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة ثانية",
+      "cartons": 48
+     }
+    ]
+   },
+   {
+    "id": "out147",
+    "seq": 247,
+    "company": "co07",
+    "date": "2026-11-14",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة ثانية",
+      "cartons": 36
+     }
+    ]
+   },
+   {
+    "id": "out148",
+    "seq": 248,
+    "company": "co10",
+    "date": "2026-11-14",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة أولى",
+      "cartons": 39
+     }
+    ]
+   },
+   {
+    "id": "out149",
+    "seq": 249,
+    "company": "co02",
+    "date": "2026-11-15",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة ثانية",
+      "cartons": 39
+     },
+     {
+      "type": "سردين",
+      "grade": "درجة أولى",
+      "cartons": 11
+     }
+    ]
+   },
+   {
+    "id": "out150",
+    "seq": 250,
+    "company": "co05",
+    "date": "2026-11-15",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة أولى",
+      "cartons": 44
+     }
+    ]
+   },
+   {
+    "id": "out151",
+    "seq": 251,
+    "company": "co08",
+    "date": "2026-11-15",
+    "lines": [
+     {
+      "type": "باغة",
+      "grade": "درجة أولى",
+      "cartons": 37
+     }
+    ]
+   },
+   {
+    "id": "out152",
+    "seq": 252,
+    "company": "co11",
+    "date": "2026-11-15",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة ثانية",
+      "cartons": 42
+     }
+    ]
+   },
+   {
+    "id": "out153",
+    "seq": 253,
+    "company": "co03",
+    "date": "2026-11-16",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة أولى",
+      "cartons": 35
+     },
+     {
+      "type": "باغة",
+      "grade": "درجة ثانية",
+      "cartons": 7
+     }
+    ]
+   },
+   {
+    "id": "out154",
+    "seq": 254,
+    "company": "co06",
+    "date": "2026-11-16",
+    "lines": [
+     {
+      "type": "سردين",
+      "grade": "درجة أولى",
+      "cartons": 33
+     }
+    ]
+   },
+   {
+    "id": "out155",
+    "seq": 255,
+    "company": "co09",
+    "date": "2026-11-16",
+    "lines": [
+     {
+      "type": "سردين",
+      "grade": "درجة ثانية",
+      "cartons": 35
+     }
+    ]
+   },
+   {
+    "id": "out156",
+    "seq": 256,
+    "company": "co12",
+    "date": "2026-11-16",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة أولى",
+      "cartons": 38
+     }
+    ]
+   },
+   {
+    "id": "out157",
+    "seq": 257,
+    "company": "co01",
+    "date": "2026-11-17",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة أولى",
+      "cartons": 39
+     },
+     {
+      "type": "باغة",
+      "grade": "درجة أولى",
+      "cartons": 8
+     }
+    ]
+   },
+   {
+    "id": "out158",
+    "seq": 258,
+    "company": "co04",
+    "date": "2026-11-17",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة ثانية",
+      "cartons": 41
+     },
+     {
+      "type": "سردين",
+      "grade": "درجة ثانية",
+      "cartons": 16
+     }
+    ]
+   },
+   {
+    "id": "out159",
+    "seq": 259,
+    "company": "co07",
+    "date": "2026-11-17",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة ثانية",
+      "cartons": 39
+     }
+    ]
+   },
+   {
+    "id": "out160",
+    "seq": 260,
+    "company": "co10",
+    "date": "2026-11-17",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة أولى",
+      "cartons": 42
+     }
+    ]
+   },
+   {
+    "id": "out161",
+    "seq": 261,
+    "company": "co02",
+    "date": "2026-11-18",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة ثانية",
+      "cartons": 42
+     },
+     {
+      "type": "سردين",
+      "grade": "درجة أولى",
+      "cartons": 10
+     }
+    ]
+   },
+   {
+    "id": "out162",
+    "seq": 262,
+    "company": "co05",
+    "date": "2026-11-18",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة أولى",
+      "cartons": 38
+     }
+    ]
+   },
+   {
+    "id": "out163",
+    "seq": 263,
+    "company": "co08",
+    "date": "2026-11-18",
+    "lines": [
+     {
+      "type": "باغة",
+      "grade": "درجة أولى",
+      "cartons": 40
+     }
+    ]
+   },
+   {
+    "id": "out164",
+    "seq": 264,
+    "company": "co11",
+    "date": "2026-11-18",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة ثانية",
+      "cartons": 45
+     }
+    ]
+   },
+   {
+    "id": "out165",
+    "seq": 265,
+    "company": "co03",
+    "date": "2026-11-19",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة أولى",
+      "cartons": 38
+     },
+     {
+      "type": "باغة",
+      "grade": "درجة ثانية",
+      "cartons": 8
+     }
+    ]
+   },
+   {
+    "id": "out166",
+    "seq": 266,
+    "company": "co06",
+    "date": "2026-11-19",
+    "lines": [
+     {
+      "type": "سردين",
+      "grade": "درجة أولى",
+      "cartons": 29
+     }
+    ]
+   },
+   {
+    "id": "out167",
+    "seq": 267,
+    "company": "co09",
+    "date": "2026-11-19",
+    "lines": [
+     {
+      "type": "سردين",
+      "grade": "درجة ثانية",
+      "cartons": 30
+     }
+    ]
+   },
+   {
+    "id": "out168",
+    "seq": 268,
+    "company": "co12",
+    "date": "2026-11-19",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة أولى",
+      "cartons": 41
+     }
+    ]
+   },
+   {
+    "id": "out169",
+    "seq": 269,
+    "company": "co01",
+    "date": "2026-11-20",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة أولى",
+      "cartons": 42
+     },
+     {
+      "type": "باغة",
+      "grade": "درجة أولى",
+      "cartons": 7
+     }
+    ]
+   },
+   {
+    "id": "out170",
+    "seq": 270,
+    "company": "co04",
+    "date": "2026-11-20",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة ثانية",
+      "cartons": 44
+     },
+     {
+      "type": "سردين",
+      "grade": "درجة ثانية",
+      "cartons": 17
+     }
+    ]
+   },
+   {
+    "id": "out171",
+    "seq": 271,
+    "company": "co07",
+    "date": "2026-11-20",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة ثانية",
+      "cartons": 34
+     }
+    ]
+   },
+   {
+    "id": "out172",
+    "seq": 272,
+    "company": "co10",
+    "date": "2026-11-20",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة أولى",
+      "cartons": 45
+     }
+    ]
+   },
+   {
+    "id": "out173",
+    "seq": 273,
+    "company": "co02",
+    "date": "2026-11-21",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة ثانية",
+      "cartons": 45
+     },
+     {
+      "type": "سردين",
+      "grade": "درجة أولى",
+      "cartons": 11
+     }
+    ]
+   },
+   {
+    "id": "out174",
+    "seq": 274,
+    "company": "co05",
+    "date": "2026-11-21",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة أولى",
+      "cartons": 41
+     }
+    ]
+   },
+   {
+    "id": "out175",
+    "seq": 275,
+    "company": "co08",
+    "date": "2026-11-21",
+    "lines": [
+     {
+      "type": "باغة",
+      "grade": "درجة أولى",
+      "cartons": 35
+     }
+    ]
+   },
+   {
+    "id": "out176",
+    "seq": 276,
+    "company": "co11",
+    "date": "2026-11-21",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة ثانية",
+      "cartons": 39
+     }
+    ]
+   },
+   {
+    "id": "out177",
+    "seq": 277,
+    "company": "co03",
+    "date": "2026-11-22",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة أولى",
+      "cartons": 40
+     },
+     {
+      "type": "باغة",
+      "grade": "درجة ثانية",
+      "cartons": 8
+     }
+    ]
+   },
+   {
+    "id": "out178",
+    "seq": 278,
+    "company": "co06",
+    "date": "2026-11-22",
+    "lines": [
+     {
+      "type": "سردين",
+      "grade": "درجة أولى",
+      "cartons": 31
+     }
+    ]
+   },
+   {
+    "id": "out179",
+    "seq": 279,
+    "company": "co09",
+    "date": "2026-11-22",
+    "lines": [
+     {
+      "type": "سردين",
+      "grade": "درجة ثانية",
+      "cartons": 32
+     }
+    ]
+   },
+   {
+    "id": "out180",
+    "seq": 280,
+    "company": "co12",
+    "date": "2026-11-22",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة أولى",
+      "cartons": 36
+     }
+    ]
+   },
+   {
+    "id": "out181",
+    "seq": 281,
+    "company": "co01",
+    "date": "2026-11-23",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة أولى",
+      "cartons": 44
+     },
+     {
+      "type": "باغة",
+      "grade": "درجة أولى",
+      "cartons": 7
+     }
+    ]
+   },
+   {
+    "id": "out182",
+    "seq": 282,
+    "company": "co04",
+    "date": "2026-11-23",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة ثانية",
+      "cartons": 48
+     },
+     {
+      "type": "سردين",
+      "grade": "درجة ثانية",
+      "cartons": 15
+     }
+    ]
+   },
+   {
+    "id": "out183",
+    "seq": 283,
+    "company": "co07",
+    "date": "2026-11-23",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة ثانية",
+      "cartons": 36
+     }
+    ]
+   },
+   {
+    "id": "out184",
+    "seq": 284,
+    "company": "co10",
+    "date": "2026-11-23",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة أولى",
+      "cartons": 39
+     }
+    ]
+   },
+   {
+    "id": "out185",
+    "seq": 285,
+    "company": "co02",
+    "date": "2026-11-24",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة ثانية",
+      "cartons": 39
+     },
+     {
+      "type": "سردين",
+      "grade": "درجة أولى",
+      "cartons": 11
+     }
+    ]
+   },
+   {
+    "id": "out186",
+    "seq": 286,
+    "company": "co05",
+    "date": "2026-11-24",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة أولى",
+      "cartons": 44
+     }
+    ]
+   },
+   {
+    "id": "out187",
+    "seq": 287,
+    "company": "co08",
+    "date": "2026-11-24",
+    "lines": [
+     {
+      "type": "باغة",
+      "grade": "درجة أولى",
+      "cartons": 37
+     }
+    ]
+   },
+   {
+    "id": "out188",
+    "seq": 288,
+    "company": "co11",
+    "date": "2026-11-24",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة ثانية",
+      "cartons": 42
+     }
+    ]
+   },
+   {
+    "id": "out189",
+    "seq": 289,
+    "company": "co03",
+    "date": "2026-11-25",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة أولى",
+      "cartons": 35
+     },
+     {
+      "type": "باغة",
+      "grade": "درجة ثانية",
+      "cartons": 7
+     }
+    ]
+   },
+   {
+    "id": "out190",
+    "seq": 290,
+    "company": "co06",
+    "date": "2026-11-25",
+    "lines": [
+     {
+      "type": "سردين",
+      "grade": "درجة أولى",
+      "cartons": 33
+     }
+    ]
+   },
+   {
+    "id": "out191",
+    "seq": 291,
+    "company": "co09",
+    "date": "2026-11-25",
+    "lines": [
+     {
+      "type": "سردين",
+      "grade": "درجة ثانية",
+      "cartons": 35
+     }
+    ]
+   },
+   {
+    "id": "out192",
+    "seq": 292,
+    "company": "co12",
+    "date": "2026-11-25",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة أولى",
+      "cartons": 38
+     }
+    ]
+   },
+   {
+    "id": "out193",
+    "seq": 293,
+    "company": "co01",
+    "date": "2026-12-02",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة أولى",
+      "cartons": 45
+     },
+     {
+      "type": "باغة",
+      "grade": "درجة أولى",
+      "cartons": 8
+     }
+    ]
+   },
+   {
+    "id": "out194",
+    "seq": 294,
+    "company": "co04",
+    "date": "2026-12-02",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة ثانية",
+      "cartons": 49
+     },
+     {
+      "type": "سردين",
+      "grade": "درجة ثانية",
+      "cartons": 15
+     }
+    ]
+   },
+   {
+    "id": "out195",
+    "seq": 295,
+    "company": "co07",
+    "date": "2026-12-02",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة ثانية",
+      "cartons": 37
+     }
+    ]
+   },
+   {
+    "id": "out196",
+    "seq": 296,
+    "company": "co10",
+    "date": "2026-12-02",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة أولى",
+      "cartons": 40
+     }
+    ]
+   },
+   {
+    "id": "out197",
+    "seq": 297,
+    "company": "co02",
+    "date": "2026-12-03",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة ثانية",
+      "cartons": 40
+     },
+     {
+      "type": "سردين",
+      "grade": "درجة أولى",
+      "cartons": 12
+     }
+    ]
+   },
+   {
+    "id": "out198",
+    "seq": 298,
+    "company": "co05",
+    "date": "2026-12-03",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة أولى",
+      "cartons": 45
+     }
+    ]
+   },
+   {
+    "id": "out199",
+    "seq": 299,
+    "company": "co08",
+    "date": "2026-12-03",
+    "lines": [
+     {
+      "type": "باغة",
+      "grade": "درجة أولى",
+      "cartons": 38
+     }
+    ]
+   },
+   {
+    "id": "out200",
+    "seq": 300,
+    "company": "co11",
+    "date": "2026-12-03",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة ثانية",
+      "cartons": 43
+     }
+    ]
+   },
+   {
+    "id": "out201",
+    "seq": 301,
+    "company": "co03",
+    "date": "2026-12-04",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة أولى",
+      "cartons": 36
+     },
+     {
+      "type": "باغة",
+      "grade": "درجة ثانية",
+      "cartons": 7
+     }
+    ]
+   },
+   {
+    "id": "out202",
+    "seq": 302,
+    "company": "co06",
+    "date": "2026-12-04",
+    "lines": [
+     {
+      "type": "سردين",
+      "grade": "درجة أولى",
+      "cartons": 27
+     }
+    ]
+   },
+   {
+    "id": "out203",
+    "seq": 303,
+    "company": "co09",
+    "date": "2026-12-04",
+    "lines": [
+     {
+      "type": "سردين",
+      "grade": "درجة ثانية",
+      "cartons": 36
+     }
+    ]
+   },
+   {
+    "id": "out204",
+    "seq": 304,
+    "company": "co12",
+    "date": "2026-12-04",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة أولى",
+      "cartons": 39
+     }
+    ]
+   },
+   {
+    "id": "out205",
+    "seq": 305,
+    "company": "co01",
+    "date": "2026-12-05",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة أولى",
+      "cartons": 40
+     },
+     {
+      "type": "باغة",
+      "grade": "درجة أولى",
+      "cartons": 6
+     }
+    ]
+   },
+   {
+    "id": "out206",
+    "seq": 306,
+    "company": "co04",
+    "date": "2026-12-05",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة ثانية",
+      "cartons": 42
+     },
+     {
+      "type": "سردين",
+      "grade": "درجة ثانية",
+      "cartons": 17
+     }
+    ]
+   },
+   {
+    "id": "out207",
+    "seq": 307,
+    "company": "co07",
+    "date": "2026-12-05",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة ثانية",
+      "cartons": 40
+     }
+    ]
+   },
+   {
+    "id": "out208",
+    "seq": 308,
+    "company": "co10",
+    "date": "2026-12-05",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة أولى",
+      "cartons": 43
+     }
+    ]
+   },
+   {
+    "id": "out209",
+    "seq": 309,
+    "company": "co02",
+    "date": "2026-12-06",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة ثانية",
+      "cartons": 43
+     },
+     {
+      "type": "سردين",
+      "grade": "درجة أولى",
+      "cartons": 10
+     }
+    ]
+   },
+   {
+    "id": "out210",
+    "seq": 310,
+    "company": "co05",
+    "date": "2026-12-06",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة أولى",
+      "cartons": 39
+     },
+     {
+      "type": "باغة",
+      "grade": "درجة ثانية",
+      "cartons": 11
+     }
+    ]
+   },
+   {
+    "id": "out211",
+    "seq": 311,
+    "company": "co08",
+    "date": "2026-12-06",
+    "lines": [
+     {
+      "type": "باغة",
+      "grade": "درجة أولى",
+      "cartons": 33
+     }
+    ]
+   },
+   {
+    "id": "out212",
+    "seq": 312,
+    "company": "co11",
+    "date": "2026-12-06",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة ثانية",
+      "cartons": 46
+     }
+    ]
+   },
+   {
+    "id": "out213",
+    "seq": 313,
+    "company": "co03",
+    "date": "2026-12-07",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة أولى",
+      "cartons": 38
+     },
+     {
+      "type": "باغة",
+      "grade": "درجة ثانية",
+      "cartons": 8
+     }
+    ]
+   },
+   {
+    "id": "out214",
+    "seq": 314,
+    "company": "co06",
+    "date": "2026-12-07",
+    "lines": [
+     {
+      "type": "سردين",
+      "grade": "درجة أولى",
+      "cartons": 29
+     },
+     {
+      "type": "باغة",
+      "grade": "درجة أولى",
+      "cartons": 11
+     }
+    ]
+   },
+   {
+    "id": "out215",
+    "seq": 315,
+    "company": "co09",
+    "date": "2026-12-07",
+    "lines": [
+     {
+      "type": "سردين",
+      "grade": "درجة ثانية",
+      "cartons": 31
+     }
+    ]
+   },
+   {
+    "id": "out216",
+    "seq": 316,
+    "company": "co12",
+    "date": "2026-12-07",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة أولى",
+      "cartons": 42
+     }
+    ]
+   },
+   {
+    "id": "out217",
+    "seq": 317,
+    "company": "co01",
+    "date": "2026-12-08",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة أولى",
+      "cartons": 42
+     },
+     {
+      "type": "باغة",
+      "grade": "درجة أولى",
+      "cartons": 7
+     }
+    ]
+   },
+   {
+    "id": "out218",
+    "seq": 318,
+    "company": "co04",
+    "date": "2026-12-08",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة ثانية",
+      "cartons": 45
+     },
+     {
+      "type": "سردين",
+      "grade": "درجة ثانية",
+      "cartons": 18
+     }
+    ]
+   },
+   {
+    "id": "out219",
+    "seq": 319,
+    "company": "co07",
+    "date": "2026-12-08",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة ثانية",
+      "cartons": 34
+     },
+     {
+      "type": "سردين",
+      "grade": "درجة أولى",
+      "cartons": 32
+     }
+    ]
+   },
+   {
+    "id": "out220",
+    "seq": 320,
+    "company": "co10",
+    "date": "2026-12-08",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة أولى",
+      "cartons": 37
+     }
+    ]
+   },
+   {
+    "id": "out221",
+    "seq": 321,
+    "company": "co02",
+    "date": "2026-12-09",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة ثانية",
+      "cartons": 46
+     },
+     {
+      "type": "سردين",
+      "grade": "درجة أولى",
+      "cartons": 11
+     }
+    ]
+   },
+   {
+    "id": "out222",
+    "seq": 322,
+    "company": "co05",
+    "date": "2026-12-09",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة أولى",
+      "cartons": 42
+     },
+     {
+      "type": "باغة",
+      "grade": "درجة ثانية",
+      "cartons": 9
+     }
+    ]
+   },
+   {
+    "id": "out223",
+    "seq": 323,
+    "company": "co08",
+    "date": "2026-12-09",
+    "lines": [
+     {
+      "type": "باغة",
+      "grade": "درجة أولى",
+      "cartons": 35
+     }
+    ]
+   },
+   {
+    "id": "out224",
+    "seq": 324,
+    "company": "co11",
+    "date": "2026-12-09",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة ثانية",
+      "cartons": 40
+     }
+    ]
+   },
+   {
+    "id": "out225",
+    "seq": 325,
+    "company": "co03",
+    "date": "2026-12-10",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة أولى",
+      "cartons": 41
+     },
+     {
+      "type": "باغة",
+      "grade": "درجة ثانية",
+      "cartons": 9
+     }
+    ]
+   },
+   {
+    "id": "out226",
+    "seq": 326,
+    "company": "co06",
+    "date": "2026-12-10",
+    "lines": [
+     {
+      "type": "سردين",
+      "grade": "درجة أولى",
+      "cartons": 32
+     },
+     {
+      "type": "باغة",
+      "grade": "درجة أولى",
+      "cartons": 9
+     }
+    ]
+   },
+   {
+    "id": "out227",
+    "seq": 327,
+    "company": "co09",
+    "date": "2026-12-10",
+    "lines": [
+     {
+      "type": "سردين",
+      "grade": "درجة ثانية",
+      "cartons": 33
+     }
+    ]
+   },
+   {
+    "id": "out228",
+    "seq": 328,
+    "company": "co12",
+    "date": "2026-12-10",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة أولى",
+      "cartons": 37
+     }
+    ]
+   },
+   {
+    "id": "out229",
+    "seq": 329,
+    "company": "co01",
+    "date": "2026-12-11",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة أولى",
+      "cartons": 45
+     },
+     {
+      "type": "باغة",
+      "grade": "درجة أولى",
+      "cartons": 8
+     }
+    ]
+   },
+   {
+    "id": "out230",
+    "seq": 330,
+    "company": "co04",
+    "date": "2026-12-11",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة ثانية",
+      "cartons": 49
+     },
+     {
+      "type": "سردين",
+      "grade": "درجة ثانية",
+      "cartons": 15
+     }
+    ]
+   },
+   {
+    "id": "out231",
+    "seq": 331,
+    "company": "co07",
+    "date": "2026-12-11",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة ثانية",
+      "cartons": 37
+     },
+     {
+      "type": "سردين",
+      "grade": "درجة أولى",
+      "cartons": 28
+     }
+    ]
+   },
+   {
+    "id": "out232",
+    "seq": 332,
+    "company": "co10",
+    "date": "2026-12-11",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة أولى",
+      "cartons": 40
+     }
+    ]
+   },
+   {
+    "id": "out233",
+    "seq": 333,
+    "company": "co02",
+    "date": "2026-12-12",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة ثانية",
+      "cartons": 40
+     },
+     {
+      "type": "سردين",
+      "grade": "درجة أولى",
+      "cartons": 11
+     }
+    ]
+   },
+   {
+    "id": "out234",
+    "seq": 334,
+    "company": "co05",
+    "date": "2026-12-12",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة أولى",
+      "cartons": 45
+     },
+     {
+      "type": "باغة",
+      "grade": "درجة ثانية",
+      "cartons": 10
+     }
+    ]
+   },
+   {
+    "id": "out235",
+    "seq": 335,
+    "company": "co08",
+    "date": "2026-12-12",
+    "lines": [
+     {
+      "type": "باغة",
+      "grade": "درجة أولى",
+      "cartons": 38
+     },
+     {
+      "type": "سردين",
+      "grade": "درجة ثانية",
+      "cartons": 43
+     }
+    ]
+   },
+   {
+    "id": "out236",
+    "seq": 336,
+    "company": "co11",
+    "date": "2026-12-12",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة ثانية",
+      "cartons": 43
+     }
+    ]
+   },
+   {
+    "id": "out237",
+    "seq": 337,
+    "company": "co03",
+    "date": "2026-12-13",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة أولى",
+      "cartons": 36
+     },
+     {
+      "type": "باغة",
+      "grade": "درجة ثانية",
+      "cartons": 7
+     }
+    ]
+   },
+   {
+    "id": "out238",
+    "seq": 338,
+    "company": "co06",
+    "date": "2026-12-13",
+    "lines": [
+     {
+      "type": "سردين",
+      "grade": "درجة أولى",
+      "cartons": 27
+     },
+     {
+      "type": "باغة",
+      "grade": "درجة أولى",
+      "cartons": 10
+     }
+    ]
+   },
+   {
+    "id": "out239",
+    "seq": 339,
+    "company": "co09",
+    "date": "2026-12-13",
+    "lines": [
+     {
+      "type": "سردين",
+      "grade": "درجة ثانية",
+      "cartons": 36
+     }
+    ]
+   },
+   {
+    "id": "out240",
+    "seq": 340,
+    "company": "co12",
+    "date": "2026-12-13",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة أولى",
+      "cartons": 39
+     }
+    ]
+   },
+   {
+    "id": "out241",
+    "seq": 341,
+    "company": "co01",
+    "date": "2026-12-14",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة أولى",
+      "cartons": 40
+     },
+     {
+      "type": "باغة",
+      "grade": "درجة أولى",
+      "cartons": 6
+     }
+    ]
+   },
+   {
+    "id": "out242",
+    "seq": 342,
+    "company": "co04",
+    "date": "2026-12-14",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة ثانية",
+      "cartons": 42
+     },
+     {
+      "type": "سردين",
+      "grade": "درجة ثانية",
+      "cartons": 17
+     }
+    ]
+   },
+   {
+    "id": "out243",
+    "seq": 343,
+    "company": "co07",
+    "date": "2026-12-14",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة ثانية",
+      "cartons": 39
+     },
+     {
+      "type": "سردين",
+      "grade": "درجة أولى",
+      "cartons": 30
+     }
+    ]
+   },
+   {
+    "id": "out244",
+    "seq": 344,
+    "company": "co10",
+    "date": "2026-12-14",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة أولى",
+      "cartons": 43
+     }
+    ]
+   },
+   {
+    "id": "out245",
+    "seq": 345,
+    "company": "co02",
+    "date": "2026-12-15",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة ثانية",
+      "cartons": 43
+     },
+     {
+      "type": "سردين",
+      "grade": "درجة أولى",
+      "cartons": 10
+     }
+    ]
+   },
+   {
+    "id": "out246",
+    "seq": 346,
+    "company": "co05",
+    "date": "2026-12-15",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة أولى",
+      "cartons": 39
+     },
+     {
+      "type": "باغة",
+      "grade": "درجة ثانية",
+      "cartons": 11
+     }
+    ]
+   },
+   {
+    "id": "out247",
+    "seq": 347,
+    "company": "co08",
+    "date": "2026-12-15",
+    "lines": [
+     {
+      "type": "باغة",
+      "grade": "درجة أولى",
+      "cartons": 33
+     },
+     {
+      "type": "سردين",
+      "grade": "درجة ثانية",
+      "cartons": 37
+     }
+    ]
+   },
+   {
+    "id": "out248",
+    "seq": 348,
+    "company": "co11",
+    "date": "2026-12-15",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة ثانية",
+      "cartons": 46
+     }
+    ]
+   },
+   {
+    "id": "out249",
+    "seq": 349,
+    "company": "co03",
+    "date": "2026-12-16",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة أولى",
+      "cartons": 38
+     },
+     {
+      "type": "باغة",
+      "grade": "درجة ثانية",
+      "cartons": 8
+     }
+    ]
+   },
+   {
+    "id": "out250",
+    "seq": 350,
+    "company": "co06",
+    "date": "2026-12-16",
+    "lines": [
+     {
+      "type": "سردين",
+      "grade": "درجة أولى",
+      "cartons": 29
+     },
+     {
+      "type": "باغة",
+      "grade": "درجة أولى",
+      "cartons": 11
+     }
+    ]
+   },
+   {
+    "id": "out251",
+    "seq": 351,
+    "company": "co09",
+    "date": "2026-12-16",
+    "lines": [
+     {
+      "type": "سردين",
+      "grade": "درجة ثانية",
+      "cartons": 31
+     }
+    ]
+   },
+   {
+    "id": "out252",
+    "seq": 352,
+    "company": "co12",
+    "date": "2026-12-16",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة أولى",
+      "cartons": 42
+     }
+    ]
+   },
+   {
+    "id": "out253",
+    "seq": 353,
+    "company": "co01",
+    "date": "2026-12-17",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة أولى",
+      "cartons": 42
+     },
+     {
+      "type": "باغة",
+      "grade": "درجة أولى",
+      "cartons": 7
+     }
+    ]
+   },
+   {
+    "id": "out254",
+    "seq": 354,
+    "company": "co04",
+    "date": "2026-12-17",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة ثانية",
+      "cartons": 45
+     },
+     {
+      "type": "سردين",
+      "grade": "درجة ثانية",
+      "cartons": 18
+     }
+    ]
+   },
+   {
+    "id": "out255",
+    "seq": 355,
+    "company": "co07",
+    "date": "2026-12-17",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة ثانية",
+      "cartons": 34
+     },
+     {
+      "type": "سردين",
+      "grade": "درجة أولى",
+      "cartons": 32
+     }
+    ]
+   },
+   {
+    "id": "out256",
+    "seq": 356,
+    "company": "co10",
+    "date": "2026-12-17",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة أولى",
+      "cartons": 37
+     }
+    ]
+   },
+   {
+    "id": "out257",
+    "seq": 357,
+    "company": "co02",
+    "date": "2026-12-18",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة ثانية",
+      "cartons": 46
+     },
+     {
+      "type": "سردين",
+      "grade": "درجة أولى",
+      "cartons": 11
+     }
+    ]
+   },
+   {
+    "id": "out258",
+    "seq": 358,
+    "company": "co05",
+    "date": "2026-12-18",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة أولى",
+      "cartons": 42
+     },
+     {
+      "type": "باغة",
+      "grade": "درجة ثانية",
+      "cartons": 9
+     }
+    ]
+   },
+   {
+    "id": "out259",
+    "seq": 359,
+    "company": "co08",
+    "date": "2026-12-18",
+    "lines": [
+     {
+      "type": "باغة",
+      "grade": "درجة أولى",
+      "cartons": 35
+     },
+     {
+      "type": "سردين",
+      "grade": "درجة ثانية",
+      "cartons": 40
+     }
+    ]
+   },
+   {
+    "id": "out260",
+    "seq": 360,
+    "company": "co11",
+    "date": "2026-12-18",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة ثانية",
+      "cartons": 40
+     }
+    ]
+   },
+   {
+    "id": "out261",
+    "seq": 361,
+    "company": "co03",
+    "date": "2026-12-19",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة أولى",
+      "cartons": 41
+     },
+     {
+      "type": "باغة",
+      "grade": "درجة ثانية",
+      "cartons": 8
+     }
+    ]
+   },
+   {
+    "id": "out262",
+    "seq": 362,
+    "company": "co06",
+    "date": "2026-12-19",
+    "lines": [
+     {
+      "type": "سردين",
+      "grade": "درجة أولى",
+      "cartons": 32
+     },
+     {
+      "type": "باغة",
+      "grade": "درجة أولى",
+      "cartons": 9
+     }
+    ]
+   },
+   {
+    "id": "out263",
+    "seq": 363,
+    "company": "co09",
+    "date": "2026-12-19",
+    "lines": [
+     {
+      "type": "سردين",
+      "grade": "درجة ثانية",
+      "cartons": 33
+     }
+    ]
+   },
+   {
+    "id": "out264",
+    "seq": 364,
+    "company": "co12",
+    "date": "2026-12-19",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة أولى",
+      "cartons": 36
+     }
+    ]
+   },
+   {
+    "id": "out265",
+    "seq": 365,
+    "company": "co01",
+    "date": "2026-12-20",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة أولى",
+      "cartons": 45
+     },
+     {
+      "type": "باغة",
+      "grade": "درجة أولى",
+      "cartons": 8
+     }
+    ]
+   },
+   {
+    "id": "out266",
+    "seq": 366,
+    "company": "co04",
+    "date": "2026-12-20",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة ثانية",
+      "cartons": 49
+     },
+     {
+      "type": "سردين",
+      "grade": "درجة ثانية",
+      "cartons": 15
+     }
+    ]
+   },
+   {
+    "id": "out267",
+    "seq": 367,
+    "company": "co07",
+    "date": "2026-12-20",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة ثانية",
+      "cartons": 37
+     },
+     {
+      "type": "سردين",
+      "grade": "درجة أولى",
+      "cartons": 28
+     }
+    ]
+   },
+   {
+    "id": "out268",
+    "seq": 368,
+    "company": "co10",
+    "date": "2026-12-20",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة أولى",
+      "cartons": 40
+     }
+    ]
+   },
+   {
+    "id": "out269",
+    "seq": 369,
+    "company": "co02",
+    "date": "2026-12-21",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة ثانية",
+      "cartons": 40
+     },
+     {
+      "type": "سردين",
+      "grade": "درجة أولى",
+      "cartons": 11
+     }
+    ]
+   },
+   {
+    "id": "out270",
+    "seq": 370,
+    "company": "co05",
+    "date": "2026-12-21",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة أولى",
+      "cartons": 45
+     },
+     {
+      "type": "باغة",
+      "grade": "درجة ثانية",
+      "cartons": 10
+     }
+    ]
+   },
+   {
+    "id": "out271",
+    "seq": 371,
+    "company": "co08",
+    "date": "2026-12-21",
+    "lines": [
+     {
+      "type": "باغة",
+      "grade": "درجة أولى",
+      "cartons": 38
+     },
+     {
+      "type": "سردين",
+      "grade": "درجة ثانية",
+      "cartons": 43
+     }
+    ]
+   },
+   {
+    "id": "out272",
+    "seq": 372,
+    "company": "co11",
+    "date": "2026-12-21",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة ثانية",
+      "cartons": 43
+     }
+    ]
+   },
+   {
+    "id": "out273",
+    "seq": 373,
+    "company": "co03",
+    "date": "2026-12-22",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة أولى",
+      "cartons": 36
+     },
+     {
+      "type": "باغة",
+      "grade": "درجة ثانية",
+      "cartons": 7
+     }
+    ]
+   },
+   {
+    "id": "out274",
+    "seq": 374,
+    "company": "co06",
+    "date": "2026-12-22",
+    "lines": [
+     {
+      "type": "سردين",
+      "grade": "درجة أولى",
+      "cartons": 27
+     },
+     {
+      "type": "باغة",
+      "grade": "درجة أولى",
+      "cartons": 10
+     }
+    ]
+   },
+   {
+    "id": "out275",
+    "seq": 375,
+    "company": "co09",
+    "date": "2026-12-22",
+    "lines": [
+     {
+      "type": "سردين",
+      "grade": "درجة ثانية",
+      "cartons": 36
+     }
+    ]
+   },
+   {
+    "id": "out276",
+    "seq": 376,
+    "company": "co12",
+    "date": "2026-12-22",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة أولى",
+      "cartons": 39
+     }
+    ]
+   },
+   {
+    "id": "out277",
+    "seq": 377,
+    "company": "co01",
+    "date": "2026-12-23",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة أولى",
+      "cartons": 40
+     },
+     {
+      "type": "باغة",
+      "grade": "درجة أولى",
+      "cartons": 6
+     }
+    ]
+   },
+   {
+    "id": "out278",
+    "seq": 378,
+    "company": "co04",
+    "date": "2026-12-23",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة ثانية",
+      "cartons": 42
+     },
+     {
+      "type": "سردين",
+      "grade": "درجة ثانية",
+      "cartons": 17
+     }
+    ]
+   },
+   {
+    "id": "out279",
+    "seq": 379,
+    "company": "co07",
+    "date": "2026-12-23",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة ثانية",
+      "cartons": 39
+     },
+     {
+      "type": "سردين",
+      "grade": "درجة أولى",
+      "cartons": 30
+     }
+    ]
+   },
+   {
+    "id": "out280",
+    "seq": 380,
+    "company": "co10",
+    "date": "2026-12-23",
+    "lines": [
+     {
+      "type": "رنجة",
+      "grade": "درجة أولى",
+      "cartons": 43
+     }
+    ]
+   },
+   {
+    "id": "out281",
+    "seq": 381,
+    "company": "co02",
+    "date": "2026-12-24",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة ثانية",
+      "cartons": 43
+     },
+     {
+      "type": "سردين",
+      "grade": "درجة أولى",
+      "cartons": 10
+     }
+    ]
+   },
+   {
+    "id": "out282",
+    "seq": 382,
+    "company": "co05",
+    "date": "2026-12-24",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة أولى",
+      "cartons": 39
+     },
+     {
+      "type": "باغة",
+      "grade": "درجة ثانية",
+      "cartons": 10
+     }
+    ]
+   },
+   {
+    "id": "out283",
+    "seq": 383,
+    "company": "co08",
+    "date": "2026-12-24",
+    "lines": [
+     {
+      "type": "باغة",
+      "grade": "درجة أولى",
+      "cartons": 33
+     },
+     {
+      "type": "سردين",
+      "grade": "درجة ثانية",
+      "cartons": 37
+     }
+    ]
+   },
+   {
+    "id": "out284",
+    "seq": 384,
+    "company": "co11",
+    "date": "2026-12-24",
+    "lines": [
+     {
+      "type": "ماكريل",
+      "grade": "درجة ثانية",
+      "cartons": 46
+     }
+    ]
+   },
+   {
+    "id": "out285",
+    "seq": 385,
+    "company": "co03",
+    "date": "2026-12-25",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة أولى",
+      "cartons": 38
+     },
+     {
+      "type": "باغة",
+      "grade": "درجة ثانية",
+      "cartons": 8
+     }
+    ]
+   },
+   {
+    "id": "out286",
+    "seq": 386,
+    "company": "co06",
+    "date": "2026-12-25",
+    "lines": [
+     {
+      "type": "سردين",
+      "grade": "درجة أولى",
+      "cartons": 29
+     },
+     {
+      "type": "باغة",
+      "grade": "درجة أولى",
+      "cartons": 10
+     }
+    ]
+   },
+   {
+    "id": "out287",
+    "seq": 387,
+    "company": "co09",
+    "date": "2026-12-25",
+    "lines": [
+     {
+      "type": "سردين",
+      "grade": "درجة ثانية",
+      "cartons": 31
+     }
+    ]
+   },
+   {
+    "id": "out288",
+    "seq": 388,
+    "company": "co12",
+    "date": "2026-12-25",
+    "lines": [
+     {
+      "type": "شخورة",
+      "grade": "درجة أولى",
+      "cartons": 42
+     }
+    ]
+   }
+  ],
+  "price": {
+   "co01|2026-09": 3900,
+   "co01|2026-10": 4000,
+   "co01|2026-11": 4100,
+   "co01|2026-12": 4200,
+   "co02|2026-09": 3950,
+   "co02|2026-10": 4050,
+   "co02|2026-11": 4150,
+   "co02|2026-12": 4250,
+   "co03|2026-09": 4050,
+   "co03|2026-10": 4150,
+   "co03|2026-11": 4250,
+   "co03|2026-12": 4350,
+   "co04|2026-09": 4100,
+   "co04|2026-10": 4200,
+   "co04|2026-11": 4300,
+   "co04|2026-12": 4400,
+   "co05|2026-09": 4200,
+   "co05|2026-10": 4300,
+   "co05|2026-11": 4400,
+   "co05|2026-12": 4500,
+   "co06|2026-09": 4250,
+   "co06|2026-10": 4350,
+   "co06|2026-11": 4450,
+   "co06|2026-12": 4550,
+   "co07|2026-09": 4300,
+   "co07|2026-10": 4400,
+   "co07|2026-11": 4500,
+   "co07|2026-12": 4600,
+   "co08|2026-09": 4400,
+   "co08|2026-10": 4500,
+   "co08|2026-11": 4600,
+   "co08|2026-12": 4700,
+   "co09|2026-09": 4450,
+   "co09|2026-10": 4550,
+   "co09|2026-11": 4650,
+   "co09|2026-12": 4750,
+   "co10|2026-09": 4550,
+   "co10|2026-10": 4650,
+   "co10|2026-11": 4750,
+   "co10|2026-12": 4850,
+   "co11|2026-09": 4600,
+   "co11|2026-10": 4700,
+   "co11|2026-11": 4800,
+   "co11|2026-12": 4900,
+   "co12|2026-09": 4650,
+   "co12|2026-10": 4750,
+   "co12|2026-11": 4850,
+   "co12|2026-12": 4950
+  },
+  "linePrice": {},
+  "issued": {},
+  "seq": 389,
+  "lastBackup": "",
+  "auth": null
+ },
+ "checksum": "fnv1a:b8a388bb-99f8e512"
+}
