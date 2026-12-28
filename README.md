@@ -74,7 +74,7 @@ The interface is Arabic, right to left, written in Egyptian Arabic.
 
 ## Running it in development
 
-You need Node.js 20 or newer (LTS is fine).
+You need Node.js 22.12 or newer. Electron 45 is built against that Node version, and the test suite uses Node's own test runner.
 
 ```bash
 npm ci
@@ -93,7 +93,7 @@ Edge cases covered: a container entered today, a leap-year entry date (29 Februa
 
 ## Building the Windows installer
 
-On a Windows machine with Node.js installed, double-click `BUILD-WINDOWS.bat`. It checks for Node and npm, installs dependencies, runs the tests, builds, and opens the `dist` folder when it is done. If a test fails it stops before building.
+On a Windows machine with Node.js 22.12 or newer installed, double-click `BUILD-WINDOWS.bat`. It checks that Node and npm are there and that Node is new enough, installs dependencies, runs the tests, builds, and opens the `dist` folder when it is done. If a test fails it stops before building.
 
 The same thing from a terminal:
 
@@ -142,4 +142,4 @@ Version 1.0.7, in use at a real cold-storage business. The source is public here
 
 ### بناء ملف التثبيت من المصدر
 
-على جهاز ويندوز فيه Node.js، دوس مرتين على `BUILD-WINDOWS.bat`.
+على جهاز ويندوز فيه Node.js 22.12 أو أحدث، دوس مرتين على `BUILD-WINDOWS.bat`.
