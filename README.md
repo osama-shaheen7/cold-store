@@ -1,0 +1,117 @@
+# El-Tahan Cold Store
+
+Windows desktop app for running a cold-storage facility (تبريد وتجميد وتخزين). It keeps one record per client company: what arrived, what left each day, and what the client owes at the end of the month. It runs on the machine it is installed on, with no internet connection and no server.
+
+This is not a demo. It was built for a real cold-storage business and delivered to it; the client runs it on Windows (current version 1.0.7).
+
+## What it does
+
+**Clients (العملاء).** Every client company has its own record: add, rename, delete. Everything else in the app hangs off a client.
+
+**Inbound (الوارد).** Each consignment records the product type (النوع - الصنف), size grade (مقاس), production date, number of boxes, gross weight, and optional handling fees (مصاريف تعتيق وتنزيل) as a lump amount or a rate per box. Consignments can be edited, and each edit is written to the log.
+
+**Daily outbound (الصرف).** One day sheet per client: opening balance, boxes issued that day, closing balance in boxes and tons. There is a shortcut for "nothing issued today", and any day can be opened and corrected later.
+
+**Monthly invoice (فاتورة الشهر).** Pick a year and a price per ton. The app lists each client with the box count at the start of the cycle, total tons, the storage period, the price per ton and the amount due, then prints the invoice.
+
+**Outbound report (جدول الصرف بالتفصيل).** Boxes, weight and tonnage per product and size over a date range: last 7 days, a whole month, or a custom range. Printable.
+
+**Stock.** What is in the store right now, per client and in total, in boxes and tons. Printable per client.
+
+**Settings.** Store name (shown on screen and on invoices), password, product types with their weight per box, size grades, and the backup folder.
+
+**Audit log (سجل العمليات).** A record of every change: date, operation, product, size, boxes, weight.
+
+The whole interface is Arabic, right to left, written in Egyptian Arabic so the staff in the store can use it without training.
+
+## Tech stack
+
+- **Electron 45** with a single `BrowserWindow`; `contextIsolation` on, `nodeIntegration` off, `sandbox` on.
+- **Plain HTML, CSS and JavaScript** in one page (`src/index.html`), no framework and no bundler. Arabic font inlined as base64, so the app never touches the network.
+- **Node's built-in test runner** (`node --test`) for the tests.
+- **electron-builder 26** with an NSIS target for the Windows installer.
+- **Data:** `localStorage`, one JSON document. **Automatic backup:** File System Access API writing to a folder the user picks; the folder handle is kept in IndexedDB. **Password:** PBKDF2-SHA256 through WebCrypto.
+
+## Project structure
+
+```
+.
+├── BUILD-WINDOWS.bat        # one-click Windows build (checks Node, installs, tests, builds)
+├── build/
+│   ├── icon.ico             # installer and exe icon
+│   └── icon.png             # window icon
+├── scripts/
+│   └── sync.js              # dev helper: copies the standalone HTML source into src/
+├── src/
+│   ├── index.html           # the whole application (UI + logic)
+│   ├── main.js              # Electron main process, window, save dialog, navigation locks
+│   └── preload.js           # one narrow bridge: backup-finished event
+├── test/
+│   └── app.test.js          # node:test checks on the app files
+├── package.json
+└── package-lock.json
+```
+
+## Running it in development
+
+You need Node.js 20 or newer (LTS is fine).
+
+```bash
+npm ci
+npm start
+```
+
+`npm test` runs the test suite. The tests are file checks (the app file, the icon, the security settings in the main process and the CSP are all present) plus the build script contract, so they run without Electron being installed and without a display.
+
+## Building the Windows installer
+
+On a Windows machine with Node.js installed, double-click `BUILD-WINDOWS.bat`. It checks for Node and npm, installs dependencies, runs the tests, builds, and opens the `dist` folder when it is done. If a test fails it stops before building.
+
+The same thing from a terminal:
+
+```bash
+npm ci
+npm run dist:win
+```
+
+The installer is written to `dist/El-Tahan-Cold-Store-Setup-<version>.exe`. The build is not code-signed, so Windows SmartScreen shows a warning on first run: the user clicks **More info**, then **Run anyway**. The installer lets the user choose the install folder and creates a desktop and Start menu shortcut named «الطحان - برنامج التلاجة».
+
+## Data, backups and recovery
+
+- **Where the data lives.** Everything is one JSON document in the Electron profile's `localStorage` under the key `coldstore.v2`. There is no database server and no cloud sync.
+- **Password.** The first time the app opens it asks for a password. Only a PBKDF2-SHA256 hash with a random salt is stored, never the password itself. Repeated wrong attempts are slowed down and then locked out for a while. There is no recovery inside the app; if the password is lost, the data can still be exported by restoring a backup on another machine.
+- **Manual backup.** Settings → نسخة احتياطية الآن writes a JSON file named `نسخة-التلاجة-<date>-<time>.json` with a checksum inside it.
+- **Automatic backup.** Settings → اختيار مجلد lets the user pick a folder (a USB stick or a second drive is the point). While the app is open it writes one backup per day to that folder. If the folder permission is lost, the app shows a banner asking for it again instead of failing silently.
+- **Restore.** Settings → استرجاع reads a backup file, verifies the checksum, and asks before replacing the current data.
+- **Damaged data.** If the stored document cannot be parsed, the app opens a recovery screen instead of a blank app: restore a backup, download the damaged data as it is, or start fresh.
+
+## Security notes
+
+- `contextIsolation: true`, `nodeIntegration: false`, `sandbox: true`. The preload exposes one function, for the backup-finished event.
+- Content Security Policy: `default-src 'none'`, no remote scripts, styles, fonts or connections. Fonts and styles are inlined.
+- Every permission request from the page is denied, navigation away from the app page is blocked, and new windows are refused.
+- The app makes no network requests at all.
+
+## Status
+
+Version 1.0.7, delivered to the client and in use. The repository is private and the code is not published: it is a client's business application, not open source.
+
+## دليل المستخدم (بالعربي)
+
+### التثبيت
+
+دوس مرتين على ملف التثبيت `El-Tahan-Cold-Store-Setup-1.0.7.exe` وكمّل الخطوات.
+لو ظهر تحذير ويندوز اختار: مزيد من المعلومات، ثم التشغيل على أي حال.
+هيتعمل اختصار على سطح المكتب باسم «الطحان - برنامج التلاجة».
+
+أول مرة تفتح البرنامج هيطلب منك تحدد كلمة مرور. احفظها كويس، لأن البرنامج هيطلبها كل مرة يفتح ومفيش استرجاع ليها من جوه البرنامج.
+
+### البيانات والنسخ الاحتياطي
+
+البيانات بتتخزن على الجهاز نفسه. من الإعدادات اعمل نسخة احتياطية بانتظام، واختار مجلد للنسخ التلقائي على فلاشة أو هارد تاني.
+
+لو حصلت مشكلة في البيانات، البرنامج هيفتحلك شاشة استرجاع: تختار منها نسخة احتياطية، أو تنزّل البيانات زي ما هي، أو تبدأ من الصفر.
+
+### بناء ملف التثبيت من المصدر
+
+على جهاز ويندوز فيه Node.js، دوس مرتين على `BUILD-WINDOWS.bat`.

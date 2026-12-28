@@ -1,0 +1,54 @@
+{
+  "name": "el-tahan-cold-store",
+  "version": "1.0.7",
+  "description": "برنامج الطحان لإدارة ثلاجات التبريد والتجميد والتخزين — يعمل محليًا دون إنترنت",
+  "main": "src/main.js",
+  "private": true,
+  "author": "Osama Shaheen",
+  "scripts": {
+    "sync": "node scripts/sync.js",
+    "start": "electron .",
+    "test": "node --test test/*.test.js",
+    "dist": "electron-builder --win nsis",
+    "dist:win": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.osamashaheen.eltahan.coldstore",
+    "productName": "الطحان - برنامج التلاجة",
+    "files": [
+      "src/**/*",
+      "build/icon.png",
+      "package.json",
+      "README.md"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "El-Tahan-Cold-Store-Setup-${version}.exe",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "الطحان - برنامج التلاجة",
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}
