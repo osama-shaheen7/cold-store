@@ -52,6 +52,7 @@ The interface is Arabic, right to left, written in Egyptian Arabic.
 
 ```
 .
+├── .gitignore               # node_modules, build output, logs, local backups
 ├── BUILD-WINDOWS.bat        # one-click Windows build (checks Node, installs, tests, builds)
 ├── build/
 │   ├── icon.ico             # installer and exe icon
