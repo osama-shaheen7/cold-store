@@ -2,7 +2,7 @@
 
 Windows desktop app for running a cold-storage facility (تبريد وتجميد وتخزين). It keeps one record per client company: what arrived, what left each day, and what the client owes at the end of the month. It runs on the machine it is installed on, with no internet connection and no server.
 
-This is not a demo. It was built for a real cold-storage business and delivered to it; the client runs it on Windows (current version 1.0.7).
+It was built for a real cold-storage business and is in use there on version 1.0.7.
 
 ## What it does
 
@@ -22,7 +22,7 @@ This is not a demo. It was built for a real cold-storage business and delivered 
 
 **Audit log (سجل العمليات).** A record of every change: date, operation, product, size, boxes, weight.
 
-The whole interface is Arabic, right to left, written in Egyptian Arabic so the staff in the store can use it without training.
+The interface is Arabic, right to left, written in Egyptian Arabic.
 
 ## Tech stack
 
@@ -74,12 +74,12 @@ npm ci
 npm run dist:win
 ```
 
-The installer is written to `dist/El-Tahan-Cold-Store-Setup-<version>.exe`. The build is not code-signed, so Windows SmartScreen shows a warning on first run: the user clicks **More info**, then **Run anyway**. The installer lets the user choose the install folder and creates a desktop and Start menu shortcut named «الطحان - برنامج التلاجة».
+The installer is written to `dist/El-Tahan-Cold-Store-Setup-<version>.exe`. The build is not code-signed, so Windows SmartScreen may warn on first run: the user clicks **More info**, then **Run anyway**. The installer lets the user choose the install folder and creates a desktop and Start menu shortcut named «الطحان - برنامج التلاجة».
 
 ## Data, backups and recovery
 
 - **Where the data lives.** Everything is one JSON document in the Electron profile's `localStorage` under the key `coldstore.v2`. There is no database server and no cloud sync.
-- **Password.** The first time the app opens it asks for a password. Only a PBKDF2-SHA256 hash with a random salt is stored, never the password itself. Repeated wrong attempts are slowed down and then locked out for a while. There is no recovery inside the app; if the password is lost, the data can still be exported by restoring a backup on another machine.
+- **Password.** The first time the app opens it asks for a password. Only a PBKDF2-SHA256 hash with a random salt is stored, never the password itself. Repeated wrong attempts are slowed down and then locked out for a while. The password locks the app; it does not encrypt the file, so the stored data and the backup JSON are plain text. There is no reset inside the app: a restore ignores the password stored in the backup and keeps the password of the machine doing the restore, so recovery means a fresh install, a new password, and a restore there.
 - **Manual backup.** Settings → نسخة احتياطية الآن writes a JSON file named `نسخة-التلاجة-<date>-<time>.json` with a checksum inside it.
 - **Automatic backup.** Settings → اختيار مجلد lets the user pick a folder (a USB stick or a second drive is the point). While the app is open it writes one backup per day to that folder. If the folder permission is lost, the app shows a banner asking for it again instead of failing silently.
 - **Restore.** Settings → استرجاع reads a backup file, verifies the checksum, and asks before replacing the current data.
@@ -94,7 +94,7 @@ The installer is written to `dist/El-Tahan-Cold-Store-Setup-<version>.exe`. The 
 
 ## Status
 
-Version 1.0.7, delivered to the client and in use. The repository is private and the code is not published: it is a client's business application, not open source.
+Version 1.0.7, in use at a real cold-storage business. The source is public here.
 
 ## دليل المستخدم (بالعربي)
 
