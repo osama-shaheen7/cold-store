@@ -57,6 +57,8 @@ The interface is Arabic, right to left, written in Egyptian Arabic.
 ├── build/
 │   ├── icon.ico             # installer and exe icon
 │   └── icon.png             # window icon
+├── docs/
+│   └── runbook.md           # installing a new version in the shop, and rolling back
 ├── src/
 │   ├── index.html           # the application UI: styles, screens, storage, printing
 │   ├── logic.js             # pure business logic: aging, tonnage, invoice amounts
@@ -94,6 +96,9 @@ Edge cases covered: a container entered today, a leap-year entry date (29 Februa
 ## Building the Windows installer
 
 On a Windows machine with Node.js 22.12 or newer installed, double-click `BUILD-WINDOWS.bat`. It checks that Node and npm are there and that Node is new enough, installs dependencies, runs the tests, builds, and opens the `dist` folder when it is done. If a test fails it stops before building.
+
+The install itself, the check after it and the way back are written down in
+[docs/runbook.md](docs/runbook.md).
 
 The same thing from a terminal:
 

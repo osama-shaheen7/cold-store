@@ -1,0 +1,80 @@
+# Runbook: installing a new version in the shop
+
+For the Windows machine in the shop that runs the app for real. It covers the
+whole job: back up first, install the new version over the old one, check one
+invoice, and roll back if something is wrong.
+
+The app keeps everything on that machine. Nothing is stored online, so the
+backup file is the only copy that survives a broken install.
+
+## 1. Back up before touching anything
+
+1. Open the app and unlock it.
+2. Go to **الإعدادات** (Settings).
+3. Press **نسخة احتياطية الآن** and save the file somewhere you can find it
+   again, a USB stick for example.
+4. Note the file name. It looks like `نسخة-التلاجة-2026-12-28-0930.json`.
+5. Copy it off the machine.
+
+Do not skip this because the install usually works. It takes ten seconds and
+it is the only way back.
+
+## 2. Install the new version
+
+1. Open the releases page on GitHub and download
+   `El-Tahan-Cold-Store-Setup-<version>.exe` from the newest release.
+2. To check the download, compare its SHA256 with the line in `SHA256SUMS.txt`
+   from the same release. On Windows:
+   `certutil -hashfile El-Tahan-Cold-Store-Setup-1.0.7.exe SHA256`
+3. Close the app on the shop machine.
+4. Run the installer, into the same folder as before, so the desktop shortcut
+   keeps working.
+5. Windows will warn that the app is not signed. Choose **More info**, then
+   **Run anyway**.
+6. Open the app. It asks for the same password as before.
+
+## 3. Check that the data came through
+
+1. Open one client.
+2. Open that client's invoice for last month (**إصدار فاتورة**).
+3. Compare the total with last month's paper invoice. It has to match to the
+   pound.
+4. Count the clients: the list has to be the same length as before.
+
+If both match, the upgrade is done.
+
+## 4. If something is wrong, roll back
+
+1. Close the app.
+2. Windows Settings, Apps, the app, Uninstall. This removes the program, not
+   the data.
+3. Install the previous version's setup file. Keep the old one somewhere.
+4. Open the app. If the data is there and correct, stop here.
+5. If the data looks wrong, or the app opens on the recovery screen, choose
+   **استرجاع** and pick the backup file from step 1.
+
+A restore keeps the password of the machine doing the restore and ignores the
+password inside the backup file, so nobody has to remember the old one to
+recover. There is no password reset inside the app: if the password is lost,
+the way back is a fresh install with a new password and then a restore.
+
+## What has been tested, and what has not
+
+Tested:
+
+- The backup, wipe and restore cycle, in the real app in Electron: a backup was
+  taken from loaded data, the stored data was wiped, the backup was restored,
+  and the stored data and the balance and invoice screens came back identical,
+  down to the pound. The password behaved as documented: the restored data
+  opened with the new machine password and the old one was refused.
+- The installer builds on GitHub's Windows runner from a tag, and the SHA256 in
+  the release matches the published file.
+
+Not tested, and this runbook does not claim otherwise:
+
+- Installing the new installer over an existing 1.0.7 install on a Windows
+  machine. There was no Windows machine available, so steps 2 and 3 above are
+  the documented procedure, not something that has been carried out.
+- The rollback in step 4 has not been carried out either.
+- The installer is not code-signed, so Windows will keep warning on every
+  install until it is.
