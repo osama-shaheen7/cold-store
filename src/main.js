@@ -20,7 +20,7 @@ function createWindow() {
     show: false,
     autoHideMenuBar: true,
     backgroundColor: '#0e2f4c',
-    title: 'الطحان — برنامج التلاجة',
+    title: 'ثلاجة التبريد — برنامج التلاجة',
     icon: path.join(__dirname, '..', 'build', 'icon.png'),
     webPreferences: {
       contextIsolation: true,
