@@ -22,10 +22,10 @@ it is the only way back.
 ## 2. Install the new version
 
 1. Open the releases page on GitHub and download
-   `El-Tahan-Cold-Store-Setup-<version>.exe` from the newest release.
+   `Cold-Store-Setup-<version>.exe` from the newest release.
 2. To check the download, compare its SHA256 with the line in `SHA256SUMS.txt`
    from the same release. On Windows:
-   `certutil -hashfile El-Tahan-Cold-Store-Setup-1.0.7.exe SHA256`
+   `certutil -hashfile Cold-Store-Setup-1.0.7.exe SHA256`
 3. Close the app on the shop machine.
 4. Run the installer, into the same folder as before, so the desktop shortcut
    keeps working.
@@ -82,7 +82,7 @@ Tested:
   hand; running the Windows installer itself is still untested, as below.
 
 The data is not stored next to the program. It lives in
-`%APPDATA%\الطحان - برنامج التلاجة`, which the installer does not touch, so
+`%APPDATA%\ثلاجة التبريد - برنامج التلاجة`, which the installer does not touch, so
 replacing the program files leaves it alone. That folder is also why an
 uninstall keeps the data.
 
