@@ -1,4 +1,4 @@
-# El-Tahan Cold Store
+# Cold Store
 
 Windows desktop app for running a cold-storage facility (تبريد وتجميد وتخزين). It keeps one record per client company: what arrived, what left each day, and what the client owes at the end of the month. It runs on the machine it is installed on, with no internet connection and no server.
 
@@ -107,7 +107,7 @@ npm ci
 npm run dist:win
 ```
 
-The installer is written to `dist/El-Tahan-Cold-Store-Setup-<version>.exe`. The build is not code-signed, so Windows SmartScreen may warn on first run: the user clicks **More info**, then **Run anyway**. The installer lets the user choose the install folder and creates a desktop and Start menu shortcut named «الطحان - برنامج التلاجة».
+The installer is written to `dist/Cold-Store-Setup-<version>.exe`. The build is not code-signed, so Windows SmartScreen may warn on first run: the user clicks **More info**, then **Run anyway**. The installer lets the user choose the install folder and creates a desktop and Start menu shortcut named «ثلاجة التبريد - برنامج التلاجة».
 
 ## Data, backups and recovery
 
@@ -133,9 +133,9 @@ Version 1.0.7, in use at a real cold-storage business. The source is public here
 
 ### التثبيت
 
-دوس مرتين على ملف التثبيت `El-Tahan-Cold-Store-Setup-1.0.7.exe` وكمّل الخطوات.
+دوس مرتين على ملف التثبيت `Cold-Store-Setup-1.0.7.exe` وكمّل الخطوات.
 لو ظهر تحذير ويندوز اختار: مزيد من المعلومات، ثم التشغيل على أي حال.
-هيتعمل اختصار على سطح المكتب باسم «الطحان - برنامج التلاجة».
+هيتعمل اختصار على سطح المكتب باسم «ثلاجة التبريد - برنامج التلاجة».
 
 أول مرة تفتح البرنامج هيطلب منك تحدد كلمة مرور. احفظها كويس، لأن البرنامج هيطلبها كل مرة يفتح ومفيش استرجاع ليها من جوه البرنامج.
 
