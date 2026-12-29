@@ -76,6 +76,6 @@ jobs:
         run: |
           gh release create "$GITHUB_REF_NAME" \
             --repo "$GITHUB_REPOSITORY" \
-            --title "El-Tahan Cold Store $GITHUB_REF_NAME" \
+            --title "Cold Store $GITHUB_REF_NAME" \
             --generate-notes \
             release/*.exe release/SHA256SUMS.txt
