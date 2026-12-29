@@ -4,7 +4,7 @@
  "savedAt": "2026-12-28T05:52:54.263Z",
  "data": {
   "v": 2,
-  "store": "الطحان",
+  "store": "ثلاجة التبريد",
   "types": [
    {
     "name": "رنجة",
@@ -4535,5 +4535,5 @@
   "lastBackup": "",
   "auth": null
  },
- "checksum": "fnv1a:b8a388bb-99f8e512"
+ "checksum": "fnv1a:3ca2c347-a252d684"
 }
