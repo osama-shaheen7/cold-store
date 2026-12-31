@@ -25,7 +25,7 @@ it is the only way back.
    `Cold-Store-Setup-<version>.exe` from the newest release.
 2. To check the download, compare its SHA256 with the line in `SHA256SUMS.txt`
    from the same release. On Windows:
-   `certutil -hashfile Cold-Store-Setup-1.0.7.exe SHA256`
+   `certutil -hashfile Cold-Store-Setup-<version>.exe SHA256`
 3. Close the app on the shop machine.
 4. Run the installer, into the same folder as before, so the desktop shortcut
    keeps working.
@@ -99,3 +99,18 @@ Not tested, and this runbook does not claim otherwise:
   Windows Settings, Apps, Uninstall has not.
 - The installer is not code-signed, so Windows will keep warning on every
   install until it is.
+
+## Manager view on the local network
+
+From 1.0.16 the app can show a read-only view to a second computer on the
+same premises: Settings → عرض المدير, set a separate view password, and the
+manager opens the address shown there in a browser. The view can look and
+print, it cannot change anything: the built-in server only answers GET
+requests and rejects every write. It listens on port 8734, so Windows may ask
+once to allow the app on the private network. The view password travels
+unencrypted on the local network, so never expose this port to the internet;
+for a second building, put both machines on a private overlay network such
+as Tailscale instead. If port 8734 is already busy, the settings card says
+the view is not running instead of showing a dead address. Tested locally
+against the real server; a two-Windows-machines run at a client site is still
+untested.

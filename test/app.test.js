@@ -5,6 +5,7 @@ const path = require('path');
 
 const root = path.join(__dirname, '..');
 const core = require(path.join(root, 'src', 'logic.js'));
+const storeDays = (a, b) => (core.validISODate(a) && core.validISODate(b)) ? Math.round((core.parseISO(b) - core.parseISO(a)) / 86400000) : NaN;
 
 /* ============ 1) سلامة الملفات: تفضل زي ما هي، بس مش هي بيت الاختبار ============ */
 
@@ -77,14 +78,14 @@ function mkState() {
 /* ============ 3) الوزن بالطن ============ */
 
 test('الوزن بالطن: كراتين × وزن الكرتونة ÷ 1000', () => {
-  assert.equal(core.tonsOf(100, 12.5), 1.25);
-  assert.equal(core.tonsOf(255, 12.25), 3.12375);
-  assert.equal(core.tonsOf(0, 12.5), 0);
-  assert.equal(core.tonsOf(1000, 1000), 1000); // 1000 كرتونة × طن للكرتونة = 1000 طن
+  assert.equal(core.lineAmount(100, 12.5, 1000), 1250); // 1.25 طن × 1000
+  assert.equal(core.lineAmount(255, 12.25, 1000), 3123.75); // 3.12375 طن
+  assert.equal(core.lineAmount(0, 12.5, 1000), 0);
+  assert.equal(core.lineAmount(1000, 1000, 1), 1000); // 1000 طن × جنيه
 });
 
 test('الوزن بالطن: كرتونة وزنها صفر = صفر طن، مش NaN ولا رقم وهمي', () => {
-  assert.equal(core.tonsOf(100, 0), 0);
+  assert.equal(core.lineAmount(100, 0, 1000), 0);
   assert.equal(core.lineAmount(100, 0, 300), 0); // 100 كرتونة × 0 كجم × 300 = صفر جنيه
   assert.equal(core.sumMoney([core.lineAmount(100, 0, 300)]), 0);
 });
@@ -92,28 +93,28 @@ test('الوزن بالطن: كرتونة وزنها صفر = صفر طن، مش
 /* ============ 4) التعتيق: أيام التخزين ودورات الشهر ============ */
 
 test('أيام التخزين: نفس اليوم صفر، وبين تاريخين بالفرق التقويمي', () => {
-  assert.equal(core.storeDays('2026-01-15', '2026-01-15'), 0); // رسالة دخلت النهاردة
-  assert.equal(core.storeDays('2026-01-15', '2026-02-14'), 30);
-  assert.equal(core.storeDays('2026-01-01', '2026-12-31'), 364);
-  assert.equal(core.storeDays('2026-05-20', '2026-04-20'), -30); // تاريخ قبل الدخول = سالب، مش صفر
+  assert.equal(storeDays('2026-01-15', '2026-01-15'), 0); // رسالة دخلت النهاردة
+  assert.equal(storeDays('2026-01-15', '2026-02-14'), 30);
+  assert.equal(storeDays('2026-01-01', '2026-12-31'), 364);
+  assert.equal(storeDays('2026-05-20', '2026-04-20'), -30); // تاريخ قبل الدخول = سالب، مش صفر
 });
 
 test('أيام التخزين: سنة كبيسة (29 فبراير) وفبراير العادي', () => {
-  assert.equal(core.storeDays('2024-02-28', '2024-03-01'), 2); // 2024 كبيسة: فيه 29 فبراير
-  assert.equal(core.storeDays('2025-02-28', '2025-03-01'), 1); // 2025 عادية: مفيش 29
-  assert.equal(core.storeDays('2024-01-31', '2024-02-29'), 29);
-  assert.equal(core.storeDays('2025-01-31', '2025-02-28'), 28);
+  assert.equal(storeDays('2024-02-28', '2024-03-01'), 2); // 2024 كبيسة: فيه 29 فبراير
+  assert.equal(storeDays('2025-02-28', '2025-03-01'), 1); // 2025 عادية: مفيش 29
+  assert.equal(storeDays('2024-01-31', '2024-02-29'), 29);
+  assert.equal(storeDays('2025-01-31', '2025-02-28'), 28);
 });
 
 test('أيام التخزين: التوقيت الصيفي مبيزوّدش ولا بينقص يوم', () => {
   // مصر بترجع التوقيت الصيفي آخر جمعة في أبريل: 2026-04-24
-  assert.equal(core.storeDays('2026-04-20', '2026-05-20'), 30);
-  assert.equal(core.storeDays('2026-04-23', '2026-04-27'), 4);
+  assert.equal(storeDays('2026-04-20', '2026-05-20'), 30);
+  assert.equal(storeDays('2026-04-23', '2026-04-27'), 4);
 });
 
 test('أيام التخزين: تاريخ غلط بيرجع NaN مش رقم مخترع', () => {
-  assert.ok(Number.isNaN(core.storeDays('2025-02-29', '2026-01-01'))); // 2025 مفيش فيها 29 فبراير
-  assert.ok(Number.isNaN(core.storeDays('2026-01-15', 'مش تاريخ')));
+  assert.ok(Number.isNaN(storeDays('2025-02-29', '2026-01-01'))); // 2025 مفيش فيها 29 فبراير
+  assert.ok(Number.isNaN(storeDays('2026-01-15', 'مش تاريخ')));
 });
 
 test('دورة الشهر: من يوم الدخول لليوم اللي قبله في الشهر اللي بعده', () => {
@@ -373,7 +374,7 @@ test('الدورة والتاريخ بيفضلوا متسقين مع بعض في
   const entry = '2026-01-15';
   const jan = core.cycleRange(entry, 2026, 1);
   const feb = core.cycleRange(entry, 2026, 2);
-  assert.equal(core.storeDays(jan.from, jan.to) + 1, 31); // يناير 15 → فبراير 14 = 31 يوم
+  assert.equal(storeDays(jan.from, jan.to) + 1, 31); // يناير 15 → فبراير 14 = 31 يوم
   assert.equal(core.addDaysISO(jan.to, 1), feb.from);
-  assert.equal(core.storeDays(jan.from, feb.from), 31);
+  assert.equal(storeDays(jan.from, feb.from), 31);
 });

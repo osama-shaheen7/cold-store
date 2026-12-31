@@ -1,15 +1,16 @@
 /*
- * منطق البرنامج النقي (src/logic.js)
- * -----------------------------------
- * كل الحسابات اللي فلوس العميل بتتوقف عليها: التعتيق (دورات الشهر من تاريخ الدخول)،
- * الوزن بالطن (كراتين × كجم ÷ 1000)، ومبلغ الكشف (طن × سعر الطن، بالقرش الدقيق).
- * مفيش هنا أي حاجة من الشاشة: لا document ولا localStorage ولا حفظ. مدخلات ومخرجات بس،
- * عشان تتختبر لوحدها من غير ما تفتح البرنامج.
+ * منطق البرنامج النقي (src/logic.js) — نسخة 1.0.18
+ * -----------------------------------------------
+ * كل الحسابات اللي فلوس العميل بتتوقف عليها: دورات الشهر من تاريخ الدخول
+ * (مفيش يوم بيتحسب في دورتين، ومفيش فترة سماح)، الصرف FIFO من الأقدم،
+ * الوزن بالطن، مبلغ الفاتورة بالقرش، ومصاريف التعتيق والتنزيل مبلغ إجمالي
+ * بيظهر في شهر الدخول بس (داخل إجمالي الفاتورة، وخارج المستحق للتلاجة).
+ * مفيش هنا أي حاجة من الشاشة: لا document ولا localStorage ولا حفظ.
  *
  * الملف بيتحمّل بطريقتين:
- *  - في البرنامج (src/index.html): <script src="logic.js"> فبتتحول كل الدوال لعواميد عالمية
- *    بنفس الأسماء القديمة، وباقي كود الصفحة بينادي عليها زي ما كان.
- *  - في الاختبارات (test/app.test.js): require('../src/logic.js') فبيرجع object بالدوال.
+ *  - في البرنامج (src/index.html): <script src="logic.js"> فبتتحول كل الدوال
+ *    لعواميد عالمية بنفس الأسماء، وباقي كود الصفحة بينادي عليها زي ما كان.
+ *  - في الاختبارات: require('../src/logic.js') فبيرجع object بالدوال.
  */
 (function (root, factory) {
   var api = factory();
@@ -74,8 +75,13 @@ function fmtExact(n,arabic){
    الحساب بالعشري الصحيح (BigInt) مش float، فالنصف بالظبط بيطلع لفوق دايماً:
    255 كرتونة × 12.25 كجم × 300 جنيه/طن = 937.125 → 937.13 مش 937.12 */
 function decParts(v){
-  var s=expandExp(fromDigits(String(v==null?'':v)).replace(/[,٬\s]/g,'').trim());
-  var m=/^([+-]?)(\d+)(?:\.(\d+))?$/.exec(s);
+  var s=fromDigits(String(v==null?'':v)).replace(/[٬\s]/g,'').trim();
+  /* نفس قاعدة num(): 1,000 فاصل آلاف و21,4 علامة عشرية */
+  if(/^[+-]?\d{1,3}(,\d{3})+(\.\d*)?$/.test(s))s=s.replace(/,/g,'');
+  else if(/^[+-]?\d+,\d+$/.test(s))s=s.replace(',','.');
+  else if(s.indexOf(',')>=0)return null;
+  s=expandExp(s);
+  var m=/^([+-]?)(\d+)(?:\.(\d*))?$/.exec(s);
   if(!m)return null;
   return {neg:m[1]==='-',digits:(m[2]+(m[3]||'')).replace(/^0+(?=\d)/,''),scale:(m[3]||'').length};
 }
@@ -168,6 +174,45 @@ function sheetDateFull(s){var d=parseISO(s);if(!d)return '';return '<span class=
 function dmy(s){var d=parseISO(s);if(!d)return '';return d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear();}
 /* تاريخ الشاشة: أرقام لاتينية زي باقي أرقام الشاشة، واليوم على اليمين ويتقرأ الأول */
 function screenDateFull(s){var d=parseISO(s);if(!d)return '';return '<span class="pdate"><span>'+d.getDate()+'</span><span class="sep">/</span><span>'+(d.getMonth()+1)+'</span><span class="sep">/</span><span>'+d.getFullYear()+'</span></span>';}
+/* تاريخ الإنتاج: اليوم اختياري. شهر وسنة بس يتخزن YYYY-MM ويظهر شهر/سنة،
+   وتاريخ كامل YYYY-MM-DD زي ما هو (البيانات القديمة شغالة). */
+function validProdDate(s){
+  if(typeof s!=='string')return false;
+  var m=/^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(s); if(!m)return false;
+  var y=+m[1],mo=+m[2];
+  if(y<1950||y>2100||mo<1||mo>12)return false;
+  return m[3]===undefined||(+m[3]>=1&&+m[3]<=lastDayNum(y,mo));
+}
+function parseProdEntry(day,month,year){
+  var ds=String(day==null?'':day).trim(),ms=String(month==null?'':month).trim(),ys=String(year==null?'':year).trim();
+  if(!ds&&!ms&&!ys)return '';
+  var m=num(ms),y=num(ys);
+  if(!ms||!ys||!isFinite(m)||!isFinite(y)||Math.floor(m)!==m||Math.floor(y)!==y)return null;
+  if(y>=0&&y<100)y+=2000;
+  if(y<1950||y>2100||m<1||m>12)return null;
+  if(!ds)return y+'-'+pad2(m);
+  var d=num(ds);
+  if(!isFinite(d)||Math.floor(d)!==d||d<1||d>lastDayNum(y,m))return null;
+  return y+'-'+pad2(m)+'-'+pad2(d);
+}
+function prodDateLong(s){
+  if(!validProdDate(s))return '';
+  var p=s.split('-');
+  if(p.length===2)return MONTHS[+p[1]-1]+' '+p[0];
+  return dateLong(s);
+}
+function screenProdDate(s){
+  if(!validProdDate(s))return '';
+  var p=s.split('-');
+  if(p.length===2)return '<span class="pdate"><span>'+(+p[1])+'</span><span class="sep">/</span><span>'+p[0]+'</span></span>';
+  return screenDateFull(s);
+}
+function sheetProdDate(s){
+  if(!validProdDate(s))return '';
+  var p=s.split('-');
+  if(p.length===2)return '<span class="pdate"><span>'+toAr(+p[1])+'</span><span class="sep">/</span><span>'+toAr(p[0])+'</span><span class="sep">م.</span></span>';
+  return sheetDateFull(s);
+}
 /* تاريخ الدخول بيتكتب يوم/شهر/سنة صراحة، مش خانة متصفح ترتيبها شهر/يوم على ويندوز فتلخبط اليوم القديم */
 function parseEntryDate(day,month,year){
   var d=num(day),m=num(month),y=num(year);
@@ -179,31 +224,56 @@ function parseEntryDate(day,month,year){
   return validISODate(iso)?iso:'';
 }
 /* دورة الشهر M لرسالة دخلت في entry:
-   الفترة نص مفتوحة: اليوم اللي بتبدأ فيه الدورة الجديدة مش داخل في الدورة اللي قبلها،
-   فمفيش يوم بيتحسب في كشفين.
-   من = نفس يوم الدخول في M، ولو اليوم مش موجود في M تبدأ الدورة أول يوم في اللي بعده
-        (اليوم اللي بعد آخر يوم في M).
-   الى = نفس اليوم من الشهر اللي بعده ناقص يوم، ولو اليوم مش موجود في الشهر اللي بعده
-        بتنتهي الدورة على آخر يوم فيه، والدورة اللي بعدها تبدأ اليوم اللي بعده.
-   مثال: دخول 31 يناير → يناير تنتهي 28 فبراير، وفبراير تبدأ 1 مارس وتنتهي 30 مارس،
-   ومارس تبدأ 31 مارس (اليوم بيرجع لما الشهر يسمح).
-   بتتحسب من تاريخ الدخول كل مرة، مش متسلسلة. */
+   مفيش يوم يتحسب في دورتين. الدورة بتقفل يوم، واللي بعدها تبدأ اللي بعده.
+   من = اليوم اللي بعد قفل الدورة اللي قبلها: نفس يوم الدخول في M،
+        ولو M أقصر من يوم الدخول يبقى أول الشهر اللي بعده
+        (31 يناير: دورة فبراير تبدأ 1 مارس، مش 28 فبراير).
+   الى = نفس اليوم من الشهر اللي بعده ناقص يوم، ولو الشهر اللي بعده
+        أقصر تقفل على آخر يوم فيه (31 يناير تخلص 28 فبراير).
+   بتتحسب من تاريخ الدخول كل مرة، مش متسلسلة، فبترجع ليوم الدخول
+   أول ما الشهر يسمح (31 مارس). */
 function cycleRange(entry,y,m){
   if(!auditDate(entry)||Math.floor(y)!==y||Math.floor(m)!==m||y<2000||y>2101||m<1||m>12)return null;
   var d=parseISO(entry); if(!d)return null;
-  var day=d.getDate();
-  var from;
-  if(day<=lastDayNum(y,m)){ from=y+'-'+pad2(m)+'-'+pad2(day); }
-  else{ /* اليوم مش موجود في الشهر ده: الدورة تبدأ أول يوم في الشهر اللي بعده */
+  var day=d.getDate(), from;
+  if(day>lastDayNum(y,m)){
     var fy=m===12?y+1:y, fm=m===12?1:m+1;
     from=fy+'-'+pad2(fm)+'-01';
+  }else{
+    from=y+'-'+pad2(m)+'-'+pad2(day);
   }
   var ny=m===12?y+1:y, nm=m===12?1:m+1, last=lastDayNum(ny,nm), to;
   if(day>last){ to=ny+'-'+pad2(nm)+'-'+pad2(last); }
   else{ to=addDaysISO(ny+'-'+pad2(nm)+'-'+pad2(day),-1); }
   return {from:from,to:to};
 }
-function pk(t,g){return t+'||'+g;}
+function pk(t,g){return JSON.stringify([t,g]);} /* مفتاح مبيتصادمش لو الاسم فيه || */
+/* طوابير FIFO لكل نوع ومقاس: مؤشر بيتحرك لقدام بس، فالصرف كله بيتحسب
+   في مرور واحد بدل إعادة مسح كل الرسايل مع كل سطر صرف (نفس النتيجة بالظبط). */
+function fifoQueues(cons){
+  var q=map0();
+  cons.forEach(function(c){
+    var k=pk(c.type,c.grade);
+    if(!q[k])q[k]={list:[],i:0};
+    q[k].list.push(c);
+  });
+  return q;
+}
+/* خصم need كرتونة FIFO من رسايل دخلت لغاية يوم الصرف. بيرجع الباقي اللي متخصمش
+   والطن والدفعات اللي اتاخدت منها (لأوزان كل رسالة لوحدها). */
+function fifoTake(q,rem,type,grade,date,need){
+  var tons=0,lots=[],qq=q[pk(type,grade)];
+  if(qq)while(need>0&&qq.i<qq.list.length){
+    var c=qq.list[qq.i];
+    if(c.date>date)break; /* الصرف ميخصمش من رسالة لسه مدخلتش، واللي بعدها أحدث منها */
+    var a=rem[c.id];
+    if(!(a>0)){qq.i++;continue;}
+    var take=Math.min(a,need);rem[c.id]=a-take;need-=take;
+    tons+=take*n0(c.kg)/1000;lots.push({take:take,kg:n0(c.kg)});
+    if(!(rem[c.id]>0))qq.i++;
+  }
+  return {need:need,tons:tons,lots:lots};
+}
 function cmpEv(a,b){return a.date===b.date?((a.seq||0)-(b.seq||0)):(a.date<b.date?-1:1);}
 function consOf(st,cid){return st.cons.filter(function(c){return c.company===cid;}).sort(cmpEv);}
 function issuesOf(st,cid){return st.issues.filter(function(i){return i.company===cid&&!i.noIssue;}).sort(cmpEv);}
@@ -215,18 +285,13 @@ function remainRows(st,cid,cutoff,mode){
     return true;
   });
   var rem=map0(); cons.forEach(function(c){rem[c.id]=n0(c.cartons);});
+  var queues=fifoQueues(cons);
   issuesOf(st,cid).forEach(function(is){
     if(mode==='through'){if(!(is.date<=cutoff))return;}
     else if(mode!=='all'&&!(is.date<cutoff))return;
     (is.lines||[]).forEach(function(ln){
       var need=n0(ln.cartons); if(need<=0)return;
-      var key=pk(ln.type,ln.grade);
-      for(var k=0;k<cons.length&&need>0;k++){
-        var c=cons[k]; if(pk(c.type,c.grade)!==key)continue;
-        if(c.date>is.date)continue; /* الصرف ميخصمش من رسالة لسه مدخلتش */
-        var a=rem[c.id]; if(!(a>0))continue;
-        var take=Math.min(a,need); rem[c.id]=a-take; need-=take;
-      }
+      fifoTake(queues,rem,ln.type,ln.grade,is.date,need);
     });
   });
   return cons.map(function(c){return {c:c,rem:rem[c.id]};});
@@ -246,7 +311,7 @@ function agg(st,rows){
     if(n0(c.kg)>m[key].kgMax)m[key].kgMax=n0(c.kg);
     m[key].kg=m[key].kgMin===m[key].kgMax?m[key].kgMin:null; /* أوزان مختلفة: مفيش وزن واحد يمثل الكل */
     if(c.prodDate&&m[key].prodDates.indexOf(c.prodDate)<0)m[key].prodDates.push(c.prodDate);
-    m[key].cartons+=r.rem; m[key].tons+=tonsOf(r.rem,n0(c.kg));
+    m[key].cartons+=r.rem; m[key].tons+=r.rem*n0(c.kg)/1000;
   });
   out.sort(function(a,b){var d=pairOrder(st,a.type,a.grade)-pairOrder(st,b.type,b.grade);return d||(a.type<b.type?-1:a.type>b.type?1:0);});
   return out;
@@ -257,6 +322,33 @@ function balanceOf(st,cid,asOf){
   var a=agg(st,remainRows(st,cid,asOf||isoToday(),'through')),cart=0,ton=0;
   a.forEach(function(x){cart+=x.cartons;ton+=x.tons;});
   return {cartons:cart,tons:ton,rows:a};
+}
+/* الموجود في التلاجة: كل رسالة سطر لوحدها (مش متجمعة بالنوع والمقاس)،
+   الباقي لكل رسالة بعد الصرف FIFO، واللي باقيها صفر متظهرش.
+   الترتيب: النوع والمقاس، وجواهم الأقدم دخولًا الأول. */
+function stockRows(st,cid,asOf){
+  var out=remainRows(st,cid,asOf||isoToday(),'through')
+    .filter(function(r){return r.rem>0;})
+    .map(function(r){var c=r.c;return {id:c.id,type:c.type,grade:c.grade,date:c.date,
+      prodDate:c.prodDate||'',cartons:r.rem,kg:n0(c.kg),tons:r.rem*n0(c.kg)/1000,seq:c.seq||0};});
+  out.sort(function(a,b){
+    var d=pairOrder(st,a.type,a.grade)-pairOrder(st,b.type,b.grade);
+    if(d)return d;
+    if(a.type!==b.type)return a.type<b.type?-1:1;
+    if(a.date!==b.date)return a.date<b.date?-1:1;
+    return a.seq-b.seq;
+  });
+  return out;
+}
+/* وارد يوم معين (النهاردة افتراضيًا): اللي دخل في اليوم ده بس،
+   مش الموجود كله، ومش بيقل بالصرف اللي حصل في نفس اليوم. */
+function incomingOf(st,cid,date){
+  var d=date||isoToday();
+  var rows=consOf(st,cid).filter(function(c){return c.date===d;})
+    .map(function(c){return {c:c,rem:n0(c.cartons)};});
+  var a=agg(st,rows),cart=0,ton=0;
+  a.forEach(function(x){cart+=x.cartons;ton+=x.tons;});
+  return {date:d,cartons:cart,tons:ton,rows:a};
 }
 /* الرصيد مينفعش يبقى سالب في أي يوم — إعادة حساب من الأول */
 function validate(st){
@@ -296,7 +388,7 @@ function endTonsFor(row,out){
   var need=Math.max(0,n0(out)),tons=0;
   (row.lots||[]).forEach(function(lot){
     var take=Math.min(lot.cartons,need);need-=take;
-    tons+=tonsOf(lot.cartons-take,lot.kg);
+    tons+=(lot.cartons-take)*lot.kg/1000;
   });
   return tons;
 }
@@ -312,8 +404,8 @@ function dailyData(st,cid,date){
     if(!(r.rem>0))return;
     var o=row(r.c.type,r.c.grade);
     o.lots.push({cartons:r.rem,kg:n0(r.c.kg),date:r.c.date});
-    if(r.c.date<date){o.open+=r.rem;o.openT+=tonsOf(r.rem,n0(r.c.kg));}
-    else{o.inC+=r.rem;o.inT+=tonsOf(r.rem,n0(r.c.kg));}
+    if(r.c.date<date){o.open+=r.rem;o.openT+=r.rem*n0(r.c.kg)/1000;}
+    else{o.inC+=r.rem;o.inT+=r.rem*n0(r.c.kg)/1000;}
   });
   /* دخول نفس اليوم اللي اتصرف منه قبل كده في نفس اليوم لسه بيتحسب وارد */
   st.cons.forEach(function(c){
@@ -322,7 +414,7 @@ function dailyData(st,cid,date){
     o.lots.forEach(function(l){if(l.date===date)already+=l.cartons;});
     if(already<n0(c.cartons)){ /* جزء اتصرف في تسجيل نفس اليوم */
       var missing=n0(c.cartons)-already;
-      o.inC+=missing;o.inT+=tonsOf(missing,n0(c.kg));
+      o.inC+=missing;o.inT+=missing*n0(c.kg)/1000;
       o.lots.push({cartons:missing,kg:n0(c.kg),date:date});
     }
   });
@@ -348,13 +440,38 @@ function invoiceData(st,cid,y,m){
   var pp=num(priceRaw);
   var price=(isFinite(pp)&&pp>0&&pp<=LIM.price)?pp:0; /* سعر فاضي أو سالب أو ضخم = صفر، وبيتمنع من الطباعة تحت */
   var lines=[];
-  consOf(st,cid).forEach(function(c){
+  /* العدد أول دورة كل رسالة بمرور FIFO واحد: الصرف بيتحرك لقدام مع بداية
+     كل دورة بدل إعادة حساب الباقي من الأول لكل رسالة (نفس الأرقام، أسرع بكتير).
+     الصرف قبل بداية الدورة بس هو اللي يخصم، ومن رسايل دخلت لغاية يوم الصرف. */
+  var allCons=consOf(st,cid),cartAtStart=map0();
+  (function(){
+    var rem=map0();allCons.forEach(function(c){rem[c.id]=n0(c.cartons);});
+    var queues=fifoQueues(allCons),issues=issuesOf(st,cid),ii=0;
+    var targets=[];
+    allCons.forEach(function(c){
+      if(c.date>monthEnd)return;
+      var cy=cycleRange(c.date,y,m); if(!cy)return;
+      targets.push({c:c,cy:cy});
+    });
+    targets.sort(function(a,b){return a.cy.from<b.cy.from?-1:a.cy.from>b.cy.from?1:0;});
+    targets.forEach(function(t){
+      while(ii<issues.length&&issues[ii].date<t.cy.from){
+        var is=issues[ii++];
+        (is.lines||[]).forEach(function(ln){
+          var need=n0(ln.cartons); if(need>0)fifoTake(queues,rem,ln.type,ln.grade,is.date,need);
+        });
+      }
+      cartAtStart[t.c.id]=rem[t.c.id];
+    });
+  })();
+  allCons.forEach(function(c){
     if(c.date>monthEnd)return;
     var cy=cycleRange(c.date,y,m); if(!cy)return;
-    var rows=remainRows(st,cid,cy.from,'atStart'),cart=0;
-    rows.forEach(function(r){if(r.c.id===c.id)cart=r.rem;});
+    var cart=cartAtStart[c.id]||0;
     if(!(cart>0))return;
-    var tons=tonsOf(cart,n0(c.kg));
+    /* مفيش فترة إعفاء: أي رسالة تدخل تتحسب دورتها كاملة مهما خرجت بدري،
+       حتى لو طلعت تاني يوم. (تأكيد العميل 2026-12-28) */
+    var tons=cart*n0(c.kg)/1000;
     var ov=st.linePrice?st.linePrice[priceKey(cid,y,m)+'|'+c.id]:undefined;
     var pr=num(ov); if(!isFinite(pr)||pr<0||pr>LIM.price)pr=price;
     var pias=linePiasters(cart,c.kg,pr);
@@ -368,7 +485,7 @@ function invoiceData(st,cid,y,m){
      الرسايل القديمة بسعر كرتونة بتتحسب بمبلغها القديم نفسه.
      بتزود إجمالي الفاتورة، ومبتدخلش في المستحق للثلاجة. */
   var handlingLines=[],handlingP=0,handlingBad=false;
-  consOf(st,cid).forEach(function(c){
+  allCons.forEach(function(c){
     if(c.date.slice(0,7)!==y+'-'+pad2(m))return;
     var h=handlingOf(c);if(!h)return;
     if(h.bad||!isFinite(h.piasters)){handlingBad=true;return;}
@@ -377,10 +494,9 @@ function invoiceData(st,cid,y,m){
     handlingP+=h.piasters;
   });
   var storage=storageP/100,handling=handlingP/100;
-  /* «حتى تاريخ» على الورقة = آخر يوم في فترات السطور نفسها، مش آخر يوم في شهر الكشف.
-     فاتورة تعتيق بس من غير سطور تخزين ترجع لآخر يوم في الشهر. */
-  var until=lines.length?lines[0].to:monthEnd;
-  lines.forEach(function(l){if(l.to>until)until=l.to;});
+  /* «حتى تاريخ» على الورقة = تاريخ الفاتورة اللي فوق نفسه (آخر يوم في شهر الفاتورة)،
+     زي ما أسامة وضّح 2026-12-28: التاريخ اللي تحت زي اللي فوق، مش يوم الطباعة. */
+  var until=monthEnd;
   return {cid:cid,y:y,m:m,date:monthEnd,until:until,lines:lines,nTypes:Object.keys(types).length,
     tons:tons,storage:storage,handling:handling,handlingLines:handlingLines,handlingBad:handlingBad,
     amount:(storageP+handlingP)/100,due:storage,price:price,priceRaw:(priceRaw==null?'':String(priceRaw))};
@@ -435,24 +551,22 @@ function issueReportData(st,cid,from,to){
      بنوزّع كل الصرف من الأول عشان صرف فترة قديمة يخصم من رسايله الصح. */
   var cons=consOf(st,cid),rem=map0();
   cons.forEach(function(c){rem[c.id]=n0(c.cartons);});
+  var queues=fifoQueues(cons);
   var days=[],summary=map0(),order=[],totalCartons=0,totalTons=0;
   issuesOf(st,cid).forEach(function(is){
     var inRange=is.date>=from&&is.date<=to;
     var day=inRange?{date:is.date,lines:[],cartons:0,tons:0}:null;
     (is.lines||[]).forEach(function(l){
-      var cart=n0(l.cartons),need=cart,tons=0,kgMin=null,kgMax=null,key=pk(l.type,l.grade);
-      for(var k=0;k<cons.length&&need>0;k++){
-        var c=cons[k];
-        if(pk(c.type,c.grade)!==key||c.date>is.date)continue; /* الصرف ميخصمش من رسالة لسه مدخلتش */
-        var a=rem[c.id];if(!(a>0))continue;
-        var take=Math.min(a,need);rem[c.id]=a-take;need-=take;
-        tons+=tonsOf(take,n0(c.kg));
-        if(kgMin===null||n0(c.kg)<kgMin)kgMin=n0(c.kg);
-        if(kgMax===null||n0(c.kg)>kgMax)kgMax=n0(c.kg);
-      }
+      var cart=n0(l.cartons),kgMin=null,kgMax=null,key=pk(l.type,l.grade);
+      var taken=fifoTake(queues,rem,l.type,l.grade,is.date,cart);
+      var need=taken.need,tons=taken.tons;
+      taken.lots.forEach(function(lot){
+        if(kgMin===null||lot.kg<kgMin)kgMin=lot.kg;
+        if(kgMax===null||lot.kg>kgMax)kgMax=lot.kg;
+      });
       if(need>0){ /* صرف أكبر من الموجود (بيانات مش سليمة): الباقي بوزن أحدث وارد لغاية اليوم */
         var kgF=kgAsOf(st,cid,l.type,l.grade,is.date);
-        tons+=tonsOf(need,kgF);
+        tons+=need*kgF/1000;
         if(kgF>0){if(kgMin===null||kgF<kgMin)kgMin=kgF;if(kgMax===null||kgF>kgMax)kgMax=kgF;}
       }
       if(!day)return;
@@ -478,7 +592,10 @@ function reportRange(mode,from,to){
   if(mode==='week'){
     var wf=parseISO(from)?from:addDaysISO(today,-6),wt=parseISO(to)?to:today;
     if(wf>wt){var tmp=wf;wf=wt;wt=tmp;} /* رابط معدل يدوياً بتواريخ معكوسة يتصحح بدل تقرير فاضي */
-    return {from:wf,to:wt,label:'آخر 7 أيام',labelAr:'آخر ٧ أيام'};
+    /* العنوان على قد المدة الفعلية: رابط معدل يدوياً بمدة غير 7 أيام ميكتبش «آخر 7 أيام» */
+    var ndays=Math.round((parseISO(wt)-parseISO(wf))/86400000)+1;
+    if(ndays===7)return {from:wf,to:wt,label:'آخر 7 أيام',labelAr:'آخر ٧ أيام'};
+    return {from:wf,to:wt,label:'مدة '+ndays+' يوم',labelAr:'مدة '+toAr(ndays)+' يوم'};
   }
   var base=parseISO(from)||now,y=base.getFullYear(),m=base.getMonth()+1;
   return {from:parseISO(from)?from:y+'-'+pad2(m)+'-01',
@@ -531,6 +648,18 @@ function issuedRecord(inv,atISO,companyName,storeName){
       return {cid:x.cid,type:x.type,date:x.date,cartons:x.cartons,mode:x.mode||'rate',
         rate:x.mode==='lump'?null:x.rate,amount:x.amount};
     })};
+}
+/* إعادة طباعة بنفس المبلغ متحركش تاريخ التسليم الأول؛ مبلغ مختلف يبقى تسليم
+   جديد بتاريخه، والقديم يتحفظ في history (أحدث 100 بس). */
+function mergeIssuedRecord(prev,rec){
+  if(prev&&Math.abs(num(rec.amount)-num(prev.amount))<0.005){
+    rec.at=prev.at;
+    if(prev.history&&prev.history.length)rec.history=prev.history;
+    else delete rec.history;
+  }else if(prev){
+    rec.history=(prev.history||[]).concat([{at:prev.at,amount:prev.amount}]).slice(-100);
+  }
+  return rec;
 }
 function issuedRecOf(st,cid,y,m){return (st.issued||{})[priceKey(cid,y,m)]||null;}
 /* هل سعر الطن الجديد مختلف عن اللي اتطبع بيه الكشف؟ سجل قديم من غير سعر:
@@ -586,6 +715,7 @@ function auditState(s){
   if(s.issued!==undefined&&!isObj(s.issued))return 'سجل الكشوف المطبوعة بايظ.';
   if(Object.keys(s.price||{}).length>LIM.prices||Object.keys(s.linePrice||{}).length>LIM.prices
     ||Object.keys(s.issued||{}).length>LIM.issued)return 'عدد السجلات في النسخة أكبر من المعقول.';
+  if(typeof s.store==='string'&&!s.store.trim())s.store='ثلاجة التبريد'; /* اسم فاضي اتحفظ غلط قبل كده: يتصلح مش يبوظ البيانات */
   if(s.store!==undefined&&!isName(s.store,LIM.store))return 'اسم التلاجة بايظ أو طويل قوي.';
   if(s.auth!==undefined&&s.auth!==null){
     var au=s.auth;
@@ -594,6 +724,13 @@ function auditState(s){
       return 'بيانات كلمة المرور بايظة.';
     if(au.iter!==undefined&&(!isPosInt(au.iter)||num(au.iter)<1000||num(au.iter)>2000000))
       return 'بيانات كلمة المرور بايظة.';
+  }
+  if(s.viewAuth!==undefined&&s.viewAuth!==null){
+    var va=s.viewAuth;
+    if(!isObj(va)||!isName(va.salt,256)||!isName(va.hash,256))return 'بيانات كلمة سر العرض بايظة.';
+    if(va.algo!==undefined&&va.algo!=='pbkdf2-sha256')return 'بيانات كلمة سر العرض بايظة.';
+    if(va.iter!==undefined&&(!isPosInt(va.iter)||num(va.iter)<1000||num(va.iter)>2000000))
+      return 'بيانات كلمة سر العرض بايظة.';
   }
   if(s.lastBackup!==undefined&&s.lastBackup!==''&&!auditDate(s.lastBackup))return 'تاريخ آخر نسخة احتياطية مستحيل.';
   if(s.seq!==undefined&&(!isPosInt(s.seq)||num(s.seq)>LIM.seq))return 'عدّاد التسلسل بايظ.';
@@ -646,7 +783,7 @@ function auditState(s){
     if(!isPosInt(c.cartons)||num(c.cartons)>LIM.cartons)return 'عدد كراتين رسالة «'+c.type+'» لازم يبقى رقم صحيح في حدود المعقول.';
     if(!auditDate(c.date))return 'تاريخ دخول رسالة «'+c.type+'» مستحيل أو بره السنين المعقولة.';
     if(c.created!==undefined&&(!isNumVal(c.created)||num(c.created)<0||num(c.created)>4102444800000))return 'وقت إنشاء رسالة بايظ.';
-    if(c.prodDate!==undefined&&c.prodDate!==''&&!auditDate(c.prodDate,1950,2100))return 'تاريخ إنتاج رسالة «'+c.type+'» مستحيل.';
+    if(c.prodDate!==undefined&&c.prodDate!==''&&!validProdDate(c.prodDate))return 'تاريخ إنتاج رسالة «'+c.type+'» مستحيل.';
     if(c.handlingAmount!==undefined&&c.handlingAmount!==''&&!(isNumVal(c.handlingAmount)&&num(c.handlingAmount)>=0&&num(c.handlingAmount)<=LIM.handlingAmount))
       return 'مبلغ مصاريف التعتيق والتنزيل في رسالة «'+c.type+'» بايظ أو ضخم.';
     if(c.handlingRate!==undefined&&c.handlingRate!==''&&!(isNumVal(c.handlingRate)&&num(c.handlingRate)>=0&&num(c.handlingRate)<=LIM.handling))
@@ -760,7 +897,42 @@ function auditState(s){
   }
   return null;
 }
+/* النسخة الاحتياطية من غير بصمة الباسورد خالص، والاسترجاع بيخلي باسورد
+   الجهاز الحالي زي ما هو وبيتجاهل أي باسورد جوه الملف. */
+function backupData(st){
+  var copy=JSON.parse(JSON.stringify(st));
+  delete copy.auth;delete copy.viewAuth;delete copy.users;delete copy.activity;
+  (copy.cons||[]).forEach(function(c){delete c.by;});
+  (copy.issues||[]).forEach(function(i){delete i.by;});
+  if(isObj(copy.issued))Object.keys(copy.issued).forEach(function(k){delete copy.issued[k].by;});
+  return copy;
+}
+/* ترحيل بيانات نسخة اليوزرات (1.0.12): البرنامج رجع لباسورد واحد بطلب أسامة
+   2026-12-28. لو البيانات فيها يوزرات ومفيش باسورد واحد، بصمة أول مستخدم
+   اتعمل بتبقى هي الباسورد الواحد، واليوزرات وسجل الحركات بالأسماء بيتمسحوا
+   والبيانات نفسها بتفضل زي ما هي. جهاز على باسورد قديم واحد مبيتغيرش. */
+function migrateFromUsers(s){
+  if(!isObj(s))return s;
+  if(!s.auth&&Array.isArray(s.users)&&s.users.length){
+    var u=s.users[0];
+    if(isObj(u)&&isName(u.salt,256)&&isName(u.hash,256)
+      &&(u.algo===undefined||u.algo==='sha256'||u.algo==='local'||u.algo==='pbkdf2-sha256')
+      &&(u.iter===undefined||(isPosInt(u.iter)&&num(u.iter)>=1000&&num(u.iter)<=2000000))){
+      s.auth={salt:u.salt,hash:u.hash};
+      if(u.algo!==undefined)s.auth.algo=u.algo;
+      if(u.iter!==undefined)s.auth.iter=u.iter;
+    }
+  }
+  delete s.users;delete s.activity;
+  (Array.isArray(s.cons)?s.cons:[]).forEach(function(c){if(isObj(c))delete c.by;});
+  (Array.isArray(s.issues)?s.issues:[]).forEach(function(i){if(isObj(i))delete i.by;});
+  if(isObj(s.issued))Object.keys(s.issued).forEach(function(k){
+    if(isObj(s.issued[k]))delete s.issued[k].by;
+  });
+  return s;
+}
 function normalize(s){
+  s=migrateFromUsers(s);
   if(auditState(s))return null;
   s.types=Array.isArray(s.types)?s.types:[]; s.grades=Array.isArray(s.grades)?s.grades:[];
   s.issues=Array.isArray(s.issues)?s.issues:[];
@@ -779,94 +951,123 @@ function normalize(s){
   else s.seq=num(s.seq);
   return s;
 }
-/* ================= دوال مساعدة صغيرة ================= */
-/* وزن بالطن: كراتين × وزن الكرتونة بالكجم ÷ 1000. نفس المعادلة المستخدمة في الرصيد والكشف والتقارير. */
-function tonsOf(cartons,kg){return cartons*kg/1000;}
-/* عدد أيام التخزين من تاريخ الدخول لتاريخ معين: فرق تقويمي بالأيام.
-   parseISO بيرجع منتصف الليل بالتوقيت المحلي، والقسمة على 86400000 بتتقرب
-   فالتوقيت الصيفي (يوم 23 أو 25 ساعة) مبيزوّدش ولا بينقص يوم. */
-function storeDays(entryISO,asOfISO){
-  var a=parseISO(entryISO),b=parseISO(asOfISO);
-  if(!a||!b)return NaN;
-  return Math.round((b.getTime()-a.getTime())/86400000);
+/* حركات سجل العمليات لشركة، الأحدث الأول، ويوم معين اختياري للبحث */
+function logEvents(st,cid,day){
+  var ev=[];
+  var cons=consOf(st,cid);
+  cons.forEach(function(c){
+    ev.push({date:c.date,seq:c.seq||0,kind:'وارد',type:c.type,grade:c.grade,cartons:n0(c.cartons),kg:n0(c.kg),
+      tons:n0(c.cartons)*n0(c.kg)/1000,consId:c.id});
+  });
+  /* طن الصرف FIFO من الرسايل بالأقدم زي جدول الصرف بالظبط، مش بأحدث وزن وارد */
+  var rem=map0();cons.forEach(function(c){rem[c.id]=n0(c.cartons);});
+  var queues=fifoQueues(cons);
+  issuesOf(st,cid).forEach(function(i){
+    (i.lines||[]).forEach(function(l){
+      var cart=n0(l.cartons);
+      var taken=fifoTake(queues,rem,l.type,l.grade,i.date,cart);
+      var tons=taken.tons;
+      if(taken.need>0)tons+=taken.need*kgAsOf(st,cid,l.type,l.grade,i.date)/1000; /* صرف أكبر من الموجود */
+      ev.push({date:i.date,seq:i.seq||0,kind:'صرف',type:l.type,grade:l.grade,cartons:cart,
+        kg:cart>0?tons*1000/cart:0,tons:tons});
+    });
+  });
+  (st.issues||[]).filter(function(i){return i.company===cid&&i.noIssue;}).forEach(function(i){
+    ev.push({date:i.date,seq:i.seq||0,kind:'مصرفش',type:'',grade:'',cartons:0,kg:0,tons:0});
+  });
+  if(day)ev=ev.filter(function(e){return e.date===day;});
+  ev.sort(function(a,b){return a.date===b.date?(a.seq-b.seq):(a.date<b.date?-1:1);});
+  ev.reverse();
+  return ev;
 }
 return {
-  MONTHS: MONTHS,
-  DAYS: DAYS,
   AR: AR,
+  DAYS: DAYS,
   LIM: LIM,
-  map0: map0,
-  toAr: toAr,
-  fromDigits: fromDigits,
-  num: num,
-  n0: n0,
-  expandExp: expandExp,
-  fmt: fmt,
-  fmtExact: fmtExact,
-  decParts: decParts,
-  piastersOf: piastersOf,
-  linePiasters: linePiasters,
-  lineAmount: lineAmount,
-  handlingPiasters: handlingPiasters,
-  handlingAmount: handlingAmount,
-  handlingOf: handlingOf,
-  sumMoney: sumMoney,
-  fnv1a: fnv1a,
-  pad2: pad2,
-  iso: iso,
-  isoToday: isoToday,
-  validISODate: validISODate,
-  auditDate: auditDate,
-  parseISO: parseISO,
+  MONTHS: MONTHS,
   addDaysISO: addDaysISO,
-  lastDayNum: lastDayNum,
-  lastDayISO: lastDayISO,
+  affectedIssued: affectedIssued,
+  agg: agg,
+  auditDate: auditDate,
+  auditState: auditState,
+  backupData: backupData,
+  balanceOf: balanceOf,
+  cmpEv: cmpEv,
+  consOf: consOf,
+  cycleRange: cycleRange,
+  dailyData: dailyData,
+  dateFull: dateFull,
   dateLong: dateLong,
   dateLongAr: dateLongAr,
   dateShort: dateShort,
-  dateFull: dateFull,
-  sheetDateShort: sheetDateShort,
-  sheetDateFull: sheetDateFull,
+  decParts: decParts,
   dmy: dmy,
-  screenDateFull: screenDateFull,
-  parseEntryDate: parseEntryDate,
-  cycleRange: cycleRange,
-  pk: pk,
-  cmpEv: cmpEv,
-  consOf: consOf,
-  issuesOf: issuesOf,
-  remainRows: remainRows,
-  pairOrder: pairOrder,
-  agg: agg,
-  stockBefore: stockBefore,
-  balanceOf: balanceOf,
-  validate: validate,
-  maxIssue: maxIssue,
   endTonsFor: endTonsFor,
-  dailyData: dailyData,
-  priceKey: priceKey,
+  expandExp: expandExp,
+  fifoQueues: fifoQueues,
+  fifoTake: fifoTake,
+  fmt: fmt,
+  fmtExact: fmtExact,
+  fnv1a: fnv1a,
+  fromDigits: fromDigits,
+  handlingAmount: handlingAmount,
+  handlingOf: handlingOf,
+  handlingPiasters: handlingPiasters,
+  incomingOf: incomingOf,
   invoiceData: invoiceData,
   invoicePrintProblem: invoicePrintProblem,
-  kgAsOf: kgAsOf,
-  issueReportData: issueReportData,
-  reportRange: reportRange,
-  renameType: renameType,
-  tryPersist: tryPersist,
-  onceGuard: onceGuard,
-  issuedRecord: issuedRecord,
-  issuedRecOf: issuedRecOf,
-  issuedPriceChanged: issuedPriceChanged,
-  issuedLinePriceChanged: issuedLinePriceChanged,
-  affectedIssued: affectedIssued,
-  isObj: isObj,
-  isNumVal: isNumVal,
-  isPosInt: isPosInt,
-  isName: isName,
   isId: isId,
   isMoney: isMoney,
-  auditState: auditState,
+  isName: isName,
+  isNumVal: isNumVal,
+  isObj: isObj,
+  isPosInt: isPosInt,
+  iso: iso,
+  isoToday: isoToday,
+  issueReportData: issueReportData,
+  issuedLinePriceChanged: issuedLinePriceChanged,
+  issuedPriceChanged: issuedPriceChanged,
+  issuedRecOf: issuedRecOf,
+  issuedRecord: issuedRecord,
+  issuesOf: issuesOf,
+  kgAsOf: kgAsOf,
+  lastDayISO: lastDayISO,
+  lastDayNum: lastDayNum,
+  lineAmount: lineAmount,
+  linePiasters: linePiasters,
+  logEvents: logEvents,
+  map0: map0,
+  maxIssue: maxIssue,
+  mergeIssuedRecord: mergeIssuedRecord,
+  migrateFromUsers: migrateFromUsers,
+  n0: n0,
   normalize: normalize,
-  tonsOf: tonsOf,
-  storeDays: storeDays
+  num: num,
+  onceGuard: onceGuard,
+  pad2: pad2,
+  pairOrder: pairOrder,
+  parseEntryDate: parseEntryDate,
+  parseISO: parseISO,
+  parseProdEntry: parseProdEntry,
+  piastersOf: piastersOf,
+  pk: pk,
+  priceKey: priceKey,
+  prodDateLong: prodDateLong,
+  remainRows: remainRows,
+  renameType: renameType,
+  reportRange: reportRange,
+  screenDateFull: screenDateFull,
+  screenProdDate: screenProdDate,
+  sheetDateFull: sheetDateFull,
+  sheetDateShort: sheetDateShort,
+  sheetProdDate: sheetProdDate,
+  stockBefore: stockBefore,
+  stockRows: stockRows,
+  sumMoney: sumMoney,
+  toAr: toAr,
+  tryPersist: tryPersist,
+  validISODate: validISODate,
+  validProdDate: validProdDate,
+  validate: validate
 };
 }));

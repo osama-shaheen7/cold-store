@@ -1,7 +1,11 @@
-const { app, BrowserWindow, Menu, dialog, session } = require('electron');
+const { app, BrowserWindow, Menu, dialog, session, ipcMain } = require('electron');
+const { createManagerServer } = require('./manager-server');
 const path = require('path');
 
 let mainWindow = null;
+/* أحدث نسخة بيانات من الجهاز الأساسي، لعرض المدير على الشبكة الداخلية */
+let managerSnapshot = null;
+let managerServer = null;
 const indexPath = path.join(__dirname, 'index.html');
 
 function safeFileName(name) {
@@ -20,7 +24,7 @@ function createWindow() {
     show: false,
     autoHideMenuBar: true,
     backgroundColor: '#0e2f4c',
-    title: 'ثلاجة التبريد — برنامج التلاجة',
+    title: 'ثلاجة التبريد - برنامج التلاجة',
     icon: path.join(__dirname, '..', 'build', 'icon.png'),
     webPreferences: {
       contextIsolation: true,
@@ -92,6 +96,22 @@ function createWindow() {
   mainWindow.on('closed', () => { mainWindow = null; });
 }
 
+ipcMain.on('push-state', (_event, raw) => {
+  try {
+    const data = JSON.parse(String(raw));
+    managerSnapshot = { raw: String(raw), viewAuth: data.viewAuth || null };
+  } catch (_e) { /* نسخة بايظة متبدلش اللي قبلها */ }
+});
+ipcMain.handle('get-lan-info', () => {
+  const listening = !!(managerServer && managerServer.listening());
+  return {
+    urls: listening ? managerServer.urls() : [], /* عنوان ميت ميتعرضش لو السيرفر مش شغال */
+    listening,
+    port: managerServer ? managerServer.port : 8734,
+    enabled: !!(managerSnapshot && managerSnapshot.viewAuth)
+  };
+});
+
 const gotLock = app.requestSingleInstanceLock();
 if (!gotLock) {
   app.quit();
@@ -102,7 +122,14 @@ if (!gotLock) {
       mainWindow.focus();
     }
   });
-  app.whenReady().then(createWindow);
+  app.whenReady().then(() => {
+    createWindow();
+    managerServer = createManagerServer({
+      indexPath,
+      getSnapshot: () => managerSnapshot
+    });
+    managerServer.listen();
+  });
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow();
   });
