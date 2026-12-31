@@ -50,6 +50,23 @@ function createManagerServer({ indexPath, getSnapshot, port = PORT }) {
       });
       res.end(body);
     };
+    /* CORS لنسخة الموبايل بس: أصول مسموحة محددة، وكلمة سر العرض لسه مطلوبة.
+       مش بنفتح * عشان أي موقع ميحاولش يقرأ بيانات التلاجة. */
+    const origin = req.headers.origin || '';
+    const allowedOrigin = origin === 'https://oosama7.pythonanywhere.com'
+      || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
+    if (allowedOrigin) {
+      res.setHeader('Access-Control-Allow-Origin', origin);
+      res.setHeader('Vary', 'Origin');
+      res.setHeader('Access-Control-Allow-Headers', 'x-view-password');
+      res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
+      res.setHeader('Access-Control-Allow-Private-Network', 'true');
+    }
+    if (req.method === 'OPTIONS') {
+      if (allowedOrigin) { res.writeHead(204); res.end(); }
+      else send(403, 'text/plain; charset=utf-8', 'الأصل ده مش مسموح');
+      return;
+    }
     if (req.method !== 'GET') {
       send(405, 'text/plain; charset=utf-8', 'العرض للقراءة بس');
       return;

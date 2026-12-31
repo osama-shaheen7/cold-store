@@ -2,7 +2,7 @@
 
 Windows desktop app for running a cold-storage facility (تبريد وتجميد وتخزين). It keeps one record per client company: what arrived, what left each day, and what the client owes at the end of the month. It runs on the machine it is installed on, with no internet connection and no server. The one exception is an optional read-only manager view on the local network, described below.
 
-It was built for a real cold-storage business, from that business's paper invoices. The current version is **1.0.18**. The program has been opened and tested with the client on site; final handover and payment are not confirmed yet, so this README does not claim production use.
+It was built for a real cold-storage business, from that business's paper invoices. The current version is **1.0.19**. The program has been opened and tested with the client on site; final handover and payment are not confirmed yet, so this README does not claim production use.
 
 ## Demo data
 
@@ -139,13 +139,13 @@ Outputs land in `dist/`: `Cold-Store-Setup-<version>.exe` and `Cold-Store-<versi
 
 ## Status
 
-Version 1.0.18. Built for a real cold-storage business from its paper invoices and tested with the client on site; final handover, payment, real-printer printing and the two-machine manager view at the client site are not confirmed yet. The source is public here with the client's agreement, under a neutral store name, and contains no real client data.
+Version 1.0.19. Built for a real cold-storage business from its paper invoices and tested with the client on site; final handover, payment, real-printer printing and the two-machine manager view at the client site are not confirmed yet. The source is public here with the client's agreement, under a neutral store name, and contains no real client data.
 
 ## دليل المستخدم (بالعربي)
 
 ### التثبيت
 
-دوس مرتين على ملف التثبيت `Cold-Store-Setup-1.0.18.exe` وكمّل الخطوات، أو شغّل النسخة المحمولة `Cold-Store-1.0.18.exe` من أي مكان من غير تثبيت.
+دوس مرتين على ملف التثبيت `Cold-Store-Setup-1.0.19.exe` وكمّل الخطوات، أو شغّل النسخة المحمولة `Cold-Store-1.0.19.exe` من أي مكان من غير تثبيت.
 لو ظهر تحذير ويندوز اختار: مزيد من المعلومات، ثم التشغيل على أي حال.
 هيتعمل اختصار على سطح المكتب باسم «ثلاجة التبريد - برنامج التلاجة».
 

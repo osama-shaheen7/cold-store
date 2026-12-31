@@ -1,6 +1,6 @@
 {
   "name": "cold-store",
-  "version": "1.0.18",
+  "version": "1.0.19",
   "description": "برنامج لإدارة ثلاجات التبريد والتجميد والتخزين — يعمل محليًا دون إنترنت",
   "main": "src/main.js",
   "private": true,
